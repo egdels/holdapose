@@ -7,6 +7,24 @@ devices through a folder that another app synchronises.
 
 It does not replace medical or physiotherapeutic advice.
 
+**Please note:** This is an early version, and there are no downloads yet. It was written with the help of an
+AI (Claude), and nobody but the author and the AI has reviewed the code. The exercises were compared with public
+instructions, but **no doctor or physiotherapist has looked at them yet**. It has been installed on one phone and
+tried on Android 10 and 17 in the emulator.
+
+## Checking a download
+
+Every release has `SHA256SUMS` and a proof that GitHub built the files from this repository:
+
+    gh attestation verify <file> --repo egdels/holdapose \
+        --signer-workflow egdels/holdapose/.github/workflows/release.yml --source-ref refs/tags/v<version>
+    sha256sum --check --ignore-missing SHA256SUMS
+
+Android checks by itself that an update comes from the same author as the version before. For the first
+installation compare the certificate with `app/certificate.sha256`:
+
+    apksigner verify --print-certs HoldAPose-<version>.apk
+
 ## Building
 
 Needs JDK 25 and the Android SDK.
