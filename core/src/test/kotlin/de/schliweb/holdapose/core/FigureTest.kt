@@ -36,7 +36,7 @@ class FigureTest {
             val body = e.figure.at(i / 20f)
             for ((limb, bone) in listOf(body.nearArm to ARM, body.farArm to ARM, body.nearLeg to LEG, body.farLeg to LEG)) {
                 for ((a, b) in limb.take(3).zipWithNext()) {
-                    val foreshortened = e in setOf(Exercise.KNEE_SWAY, Exercise.SIDE_PLANK, Exercise.WALL_PRESS, Exercise.CHILD)
+                    val foreshortened = e in setOf(Exercise.KNEE_SWAY, Exercise.SIDE_PLANK, Exercise.WALL_PRESS, Exercise.CHILD, Exercise.DIAGONAL_CRUNCH)
                     assertTrue((b - a).length <= bone + 1.6f, "$e at $i: ${(b - a).length} instead of $bone")
                     if (!foreshortened) assertTrue((b - a).length >= bone - 5, "$e at $i: ${(b - a).length} instead of $bone")
                 }

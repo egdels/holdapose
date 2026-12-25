@@ -11,6 +11,9 @@ Sources:
 - **STH**: South Tees Hospitals NHS, [lying](https://www.southtees.nhs.uk/services/back-pain/backtracks/lying-exercises/) and [kneeling](https://www.southtees.nhs.uk/services/back-pain/backtracks/kneeling-exercises/) exercises (names and pictures, no text)
 - **AUK**: Arthritis UK, [Exercises for the shoulders](https://www.arthritis-uk.org/information-and-support/living-with-arthritis/health-and-wellbeing/exercising-with-arthritis/exercises-for-healthy-joints/exercises-for-the-shoulders/)
 - **TK**: Techniker Krankenkasse, [Das 10-Minuten-Programm für den Rücken](https://www.tk.de/techniker/gesundheit-foerdern/sport-und-bewegung/rueckentraining/rueckentraining-10-minuten-programm-2009198) (German)
+- **LSB**: Bildungswerk des Landessportbundes Rheinland-Pfalz, [PraxisImpulse 09/2022](https://www.sportbund-rheinland.de/fileadmin/sportbund/user_upload/Downloads_Sonstige/Praxisimpulse/2022_Praxisimpulse/2022_09_Stabile_Koerpermitte.pdf) (German)
+- **WOR**: Worcestershire Acute Hospitals NHS Trust, [Core Stability 2](https://www.worcsacute.nhs.uk/leaflets/core-stability-2-physiotherapy/)
+- **KMN**: Kent and Medway NHS, [Physiotherapy strength exercise guide](https://www.kentmedwaymentalhealth.nhs.uk/media/2610/km1237-physiotherapy-strength-exercise-guide-1.pdf)
 - **CC**: Cleveland Clinic, [The superman exercise](https://health.clevelandclinic.org/got-back-pain-how-the-superman-exercise-can-help)
 - **MSD**: MSD Manuals, [Standing shoulder scaption](https://www.msdmanuals.com/home/multimedia/video/standing-shoulder-scaption) *
 - **NHS-L**: leaflets of [Wrightington, Wigan and Leigh](https://www.wwl.nhs.uk/pdfreader/accessiblePDF/cnv-wwl-68ca8bcead92a5.12189098), [Leicestershire](https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK16-Rotator-Cuff-Related-Shoulder-Pain.pdf) and [Mersey and West Lancashire](https://so.merseywestlancs.nhs.uk/leaflets/download/sthk-685934c8162cb7.58911395) *
@@ -32,7 +35,8 @@ Sources:
 | Knee to chest | CSP | hands under the thigh, other foot on the floor |
 | Forearm plank on the knees, plank | AAOS-S | held for 30 seconds there, too; knees down if it is too hard, no sagging |
 | Raise the upper body | CC | a few inches, neck neutral; held **only for a few seconds** there, so resting is offered; legs stay down here |
-| Side plank, long | **none in full** | AAOS-S has the one with a bent leg and straightens it as the next step |
+| Diagonal crunches | KMN, WOR, LSB | KMN: lower back pressed into the floor, shoulder blades up, diagonally towards the other knee; WOR: do not pull on the head; LSB (straight crunch): breathe out on the way up |
+| Side plank, long | KMN, WOR, LSB | elbow under the shoulder, body straight; held for **5 to 10 seconds** in KMN, 10 to 30 in WOR; easier with the knees on the floor |
 | Shoulder rolls | TK | up, back and down, about 30 seconds there, too |
 | Squeeze the shoulder blades | AUK, AAOS-R | 5 seconds, no shrugging |
 | Raise the arms sideways | MSD, AAOS-R | thumbs up, slightly forward, not above the shoulder, free of pain |
@@ -47,7 +51,9 @@ Sources:
 
 **Left out on purpose**
 
-- *Side sit-ups*, lying on the side: only fitness sites describe them. Out until a professional has looked at them.
+- *Side sit-ups*, lying on the side: only fitness sites describe them. The diagonal crunches take their place.
+- *Full sit-ups*: C. Bachmann, "Sit-ups - Zurück aus der Verbannung" (2004), considers them harmless for a healthy
+  back, but advises against them with worn discs and some other back conditions. The app cannot tell who is using it.
 - *Swaying the raised upper body from side to side, lying on the belly*: no health source describes it, and
   arching the back while bending it sideways loads the small joints of the spine.
 - *Wall angel*: no instructions by a health source found; the wall slide takes its place.

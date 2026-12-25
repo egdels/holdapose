@@ -255,6 +255,22 @@ enum class Exercise(val title: Words, val how: Words, val twoSided: Boolean, val
             )
         },
     ),
+    DIAGONAL_CRUNCH(
+        Words("Schräge Crunches", "Diagonal crunches"),
+        Words(
+            "Rückenlage, Beine aufgestellt, Hände locker am Kopf, nicht ziehen. Beim Ausatmen diese Schulter leicht Richtung anderes Knie heben, langsam senken. Der untere Rücken bleibt am Boden.",
+            "Lie on your back, feet on the floor, hands loosely at the head, do not pull. Breathing out, raise this shoulder slightly towards the other knee, slowly lower it. The lower back stays on the floor.",
+        ),
+        true,
+        run {
+            val far = Limb(21f, 10f, 1, Point(26f, 13f))
+            Figure(
+                Pose(62f, 6f, 180f, 176f, Limb(20f, 9f, 1, Point(27f, 15f)), far, bentLeg, bentLeg),
+                Pose(62f, 6f, 165f, 158f, Limb(22.5f, 22f, 1, Point(36.5f, 27f)), Limb(21f, 20f, 1, Point(27f, 22f)), bentLeg, bentLeg, 3f),
+                LOW,
+            )
+        },
+    ),
     LONG_SIDE_PLANK(
         Words("Seitliche Planke", "Side plank"),
         Words(
@@ -376,7 +392,7 @@ enum class Plan(
         Words("Kräftiger Rücken", "Strong back"), Words("Fordernder: halten und heben", "More demanding: hold and raise"),
         listOf(
             Exercise.SHOULDER_ROLL, Exercise.CAT_COW, Exercise.PLANK, Exercise.BACK_LIFT,
-            Exercise.CHILD, Exercise.LONG_SIDE_PLANK,
+            Exercise.CHILD, Exercise.DIAGONAL_CRUNCH, Exercise.LONG_SIDE_PLANK,
         ),
         Words(
             "Nur für einen gesunden Rücken und erst, wenn dir „Bauch und Rücken“ leicht fällt. Bei Osteoporose, hohem Blutdruck, Herz- oder Rückenleiden vorher ärztlich fragen.",
