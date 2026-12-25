@@ -10,6 +10,7 @@ Sources:
 - **CSP**: Chartered Society of Physiotherapy, [Video exercises for back pain](https://www.csp.org.uk/conditions/back-pain/video-exercises-back-pain)
 - **STH**: South Tees Hospitals NHS, [lying](https://www.southtees.nhs.uk/services/back-pain/backtracks/lying-exercises/) and [kneeling](https://www.southtees.nhs.uk/services/back-pain/backtracks/kneeling-exercises/) exercises (names and pictures, no text)
 - **AUK**: Arthritis UK, [Exercises for the shoulders](https://www.arthritis-uk.org/information-and-support/living-with-arthritis/health-and-wellbeing/exercising-with-arthritis/exercises-for-healthy-joints/exercises-for-the-shoulders/)
+- **TK**: Techniker Krankenkasse, [Das 10-Minuten-Programm für den Rücken](https://www.tk.de/techniker/gesundheit-foerdern/sport-und-bewegung/rueckentraining/rueckentraining-10-minuten-programm-2009198) (German)
 - **CC**: Cleveland Clinic, [The superman exercise](https://health.clevelandclinic.org/got-back-pain-how-the-superman-exercise-can-help)
 - **MSD**: MSD Manuals, [Standing shoulder scaption](https://www.msdmanuals.com/home/multimedia/video/standing-shoulder-scaption) *
 - **NHS-L**: leaflets of [Wrightington, Wigan and Leigh](https://www.wwl.nhs.uk/pdfreader/accessiblePDF/cnv-wwl-68ca8bcead92a5.12189098), [Leicestershire](https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK16-Rotator-Cuff-Related-Shoulder-Pain.pdf) and [Mersey and West Lancashire](https://so.merseywestlancs.nhs.uk/leaflets/download/sthk-685934c8162cb7.58911395) *
@@ -21,7 +22,7 @@ Sources:
 | Tense the belly | AAOS-S | held for 15 seconds there |
 | Heel slide | CSP | back stays still |
 | Bridge | AAOS-S | up to a straight line, neck loose; held for 15 seconds there |
-| Bird dog | AAOS-S | arm at shoulder height, back flat; there arm and leg together, here one of them, which is easier |
+| Bird dog | AAOS-S, TK | at most level, back flat, neck long; there arm and leg together, here one of them, which is easier |
 | Pelvic tilt | CSP | |
 | Dead bug (simplified) | **none** | easier form; only the full one, with opposite arm and leg, was found |
 | Side plank on the knees | AAOS-S | elbow under the shoulder, no shrugging; held for 15 seconds there |
@@ -33,7 +34,7 @@ Sources:
 | Raise the upper body | CC | a few inches, neck neutral; held **only for a few seconds** there, so resting is offered; legs stay down here |
 | Side sit-ups | **fitness sites only** | only a few centimetres, the hand does not pull |
 | Side plank, long | **none in full** | AAOS-S has the one with a bent leg and straightens it as the next step |
-| Shoulder rolls | **none** | common, without load |
+| Shoulder rolls | TK | up, back and down, about 30 seconds there, too |
 | Squeeze the shoulder blades | AUK, AAOS-R | 5 seconds, no shrugging |
 | Raise the arms sideways | MSD, AAOS-R | thumbs up, slightly forward, not above the shoulder, free of pain |
 | Wall slide | NHS-L | free of pain |
@@ -51,4 +52,4 @@ Sources:
 [Royal Osteoporosis Society](https://theros.org.uk/information-and-support/exercise/how-to-exercise-safely-for-bones/),
 breathing and blood pressure the
 [British Heart Foundation](https://www.bhf.org.uk/informationsupport/heart-matters-magazine/activity/exercise-for-blood-pressure) *,
-warming up the AAOS.
+warming up the AAOS and the TK.
