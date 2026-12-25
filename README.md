@@ -2,7 +2,8 @@
 
 Back and shoulder exercises with a clock: 30 seconds each, 10 seconds to change position. A figure shows
 the movement, and every beginning and end is counted in, to be seen and to be heard. Android 10 and newer,
-in German and English. No permissions, no network, no data.
+in German and English. No permissions and no network. What you have trained is kept on the device, and on several
+devices through a folder that another app synchronises.
 
 It does not replace medical or physiotherapeutic advice.
 
@@ -17,7 +18,7 @@ Needs JDK 25 and the Android SDK.
 
 | Folder | Content |
 |---|---|
-| `core` | exercises and plans, the course of a training, sounds and figures; plain Kotlin, no Android |
+| `core` | exercises and plans, the course of a training, the history and how devices merge it, sounds and figures; plain Kotlin, no Android |
 | `app` | the Android app |
 | `help` | the help texts, shown in the app |
 

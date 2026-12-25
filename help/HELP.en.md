@@ -28,6 +28,27 @@ The volume is the one for media. Music from another app goes on playing.
 - While the training runs, the screen stays on. When paused, it may go off.
 - If you leave the app or switch the screen off, the training pauses.
 
+## History
+
+- In the menu under **History** are your trainings by day. One counts from the
+  first finished exercise on, even if you stop after that.
+- Exercises skipped with **Next** do not count. An exercise for both sides
+  counts when both are done.
+- The first page says how often you trained this week. Warming up alone does
+  not count there. Days of rest are part of training.
+
+## Several devices
+
+- Choose in the menu under **Several devices** on each device the same folder,
+  one that another app synchronises, for example SambaLite. It has to
+  synchronise in both directions.
+- HoldAPose reads the folder when you open the app and writes to it after every
+  training. When that arrives on the other device depends on the app that
+  synchronises the folder.
+- If you delete a training, it disappears on all devices.
+- If a file in the folder is damaged, it is not used. If it stays so,
+  HoldAPose tells you which one. Nothing is lost on any device.
+
 ## The figure
 
 It shows the movement slowly, over and over. Do not follow its pace but your

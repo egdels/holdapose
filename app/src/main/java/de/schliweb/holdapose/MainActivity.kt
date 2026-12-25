@@ -45,6 +45,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -72,29 +73,42 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun App(model: TrainingModel = viewModel(), turning: () -> Boolean) {
     // Nobody trains with the app out of sight.
-    LifecycleStartEffect(Unit) { onStopOrDispose { if (!turning()) model.pause() } }
+    val context = LocalContext.current
+    LifecycleStartEffect(Unit) {
+        // What the other devices have done meanwhile.
+        FolderSync.start(context)
+        onStopOrDispose { if (!turning()) model.pause() }
+    }
     val plan = model.plan
     val run = model.run
     when {
-        plan == null -> PlansScreen { model.plan = it }
+        model.history -> HistoryScreen { model.history = false }
+        plan == null -> PlansScreen({ model.history = true }) { model.plan = it }
         run == null -> PlanScreen(plan, { model.plan = null }) { model.start(plan) }
         else -> TrainingScreen(plan, run.course, model)
     }
 }
 
 @Composable
-private fun PlansScreen(onPlan: (Plan) -> Unit) {
+private fun PlansScreen(onHistory: () -> Unit, onPlan: (Plan) -> Unit) {
     var page by rememberSaveable { mutableStateOf<Page?>(null) }
     var languages by rememberSaveable { mutableStateOf(false) }
+    var devices by rememberSaveable { mutableStateOf(false) }
     page?.let { PageDialog(it) { page = null } }
     if (languages) LanguageDialog { languages = false }
-    Scaffold(topBar = { TopBar({ languages = true }) { page = it } }) { edges ->
+    if (devices) DevicesDialog { devices = false }
+    Scaffold(topBar = { TopBar(onHistory, { devices = true }, { languages = true }) { page = it } }) { edges ->
         LazyColumn(
             Modifier.fillMaxSize().padding(edges).padding(horizontal = 16.dp),
             contentPadding = PaddingValues(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item { Caption(stringResource(R.string.trainings), Modifier.padding(start = 16.dp, top = 8.dp)) }
+            item {
+                Column(Modifier.padding(start = 16.dp, top = 8.dp), Arrangement.spacedBy(8.dp)) {
+                    LatelyLine(Modifier.clickable(onClick = onHistory))
+                    Caption(stringResource(R.string.trainings))
+                }
+            }
             items(Plan.entries) { plan ->
                 Area(onClick = { onPlan(plan) }) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -167,7 +181,7 @@ private fun PlanScreen(plan: Plan, onBack: () -> Unit, onStart: () -> Unit) {
 
 /** White paper on the grey screen. */
 @Composable
-private fun Area(onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) = Column(
+fun Area(onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) = Column(
     Modifier.fillMaxWidth().clip(RoundedCornerShape(ROUND)).background(MaterialTheme.colorScheme.surfaceContainer)
         .then(if (onClick == null) Modifier else Modifier.clickable(onClick = onClick)).padding(16.dp),
     Arrangement.spacedBy(4.dp),
@@ -176,24 +190,27 @@ private fun Area(onClick: (() -> Unit)? = null, content: @Composable ColumnScope
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun BackBar(title: String, onBack: () -> Unit) = TopAppBar(
+fun BackBar(title: String, onBack: () -> Unit) = TopAppBar(
     title = { Text(title, fontWeight = FontWeight.Bold) },
     navigationIcon = { IconButton(onBack) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) } },
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun TopBar(onLanguage: () -> Unit, onPage: (Page) -> Unit) {
+private fun TopBar(onHistory: () -> Unit, onDevices: () -> Unit, onLanguage: () -> Unit, onPage: (Page) -> Unit) {
     var open by remember { mutableStateOf(false) }
     TopAppBar(
         title = { Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold) },
         actions = {
             IconButton({ open = true }) { Icon(painterResource(R.drawable.ic_more), stringResource(R.string.menu)) }
             DropdownMenu(open, { open = false }) {
-                DropdownMenuItem({ Text(stringResource(R.string.menu_language)) }, {
-                    open = false
-                    onLanguage()
-                })
+                val entries = listOf(R.string.history to onHistory, R.string.sync_title to onDevices, R.string.menu_language to onLanguage)
+                for ((title, action) in entries) {
+                    DropdownMenuItem({ Text(stringResource(title)) }, {
+                        open = false
+                        action()
+                    })
+                }
                 for (page in Page.entries) {
                     DropdownMenuItem({ Text(stringResource(page.title)) }, {
                         open = false

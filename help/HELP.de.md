@@ -29,6 +29,27 @@ Die Lautstärke ist die für Medien. Musik aus einer anderen App läuft weiter.
   ausgehen.
 - Verlässt du die App oder schaltest den Bildschirm aus, hält das Training an.
 
+## Verlauf
+
+- Im Menü unter **Verlauf** stehen deine Trainings nach Tagen. Eines zählt ab
+  der ersten geschafften Übung, auch wenn du es danach beendest.
+- Mit **Nächste** übersprungene Übungen zählen nicht mit. Eine Übung für beide
+  Seiten zählt, wenn beide geschafft sind.
+- Auf der ersten Seite steht, wie oft du diese Woche trainiert hast. Aufwärmen
+  allein zählt dort nicht. Pausentage gehören zum Training.
+
+## Mehrere Geräte
+
+- Wähle im Menü unter **Mehrere Geräte** auf jedem Gerät denselben Ordner,
+  den eine andere App abgleicht, zum Beispiel SambaLite. Dort muss der
+  Abgleich in beide Richtungen eingestellt sein.
+- HoldAPose liest den Ordner, wenn du die App öffnest, und schreibt nach jedem
+  Training hinein. Wann es auf dem anderen Gerät ankommt, hängt von der App ab,
+  die den Ordner abgleicht.
+- Löschst du ein Training, verschwindet es auf allen Geräten.
+- Ist eine Datei im Ordner beschädigt, wird sie nicht übernommen. Bleibt sie
+  es, sagt HoldAPose dir, welche. Auf jedem Gerät bleibt alles erhalten.
+
 ## Die Figur
 
 Sie zeigt die Bewegung langsam und immer wieder. Übernimm nicht ihr Tempo,

@@ -45,6 +45,7 @@ class Run(val course: Course, now: Long) {
     private var began: Long? = now
     private var before = 0L
     private var heard = 0L
+    private val skipped = mutableSetOf<Int>()
 
     val paused get() = began == null
 
@@ -62,9 +63,17 @@ class Run(val course: Course, now: Long) {
     /** To the next part, with its sound. */
     fun skip(now: Long) {
         val part = course.at(time(now)) ?: return
+        if (part.work) skipped += part.number
         before = part.end
         heard = part.end - 1
         if (!paused) began = now
+    }
+
+    /** How many exercises are finished, with both sides where there are two. What was skipped is not. */
+    fun done(now: Long): Int {
+        val time = time(now)
+        return course.parts.filter { it.work }.groupBy { it.step.exercise }.values
+            .count { parts -> parts.all { it.end <= time && it.number !in skipped } }
     }
 
     /** What has to be heard since the last call. Nothing that is long over, if the device was busy. */

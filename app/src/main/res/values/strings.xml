@@ -33,4 +33,26 @@
     <string name="silent">The sound of this device is off. You will not hear the counting.</string>
     <string name="finished">Well done!</string>
     <string name="finished_about">%s is finished.</string>
+    <string name="history">History</string>
+    <string name="history_empty">No training yet. As soon as you finish the first exercise of one, it is noted here.</string>
+    <plurals name="this_week">
+        <item quantity="one">This week: %1$d training, %2$s</item>
+        <item quantity="other">This week: %1$d trainings, last one: %2$s</item>
+    </plurals>
+    <string name="last_training">Last training: %1$s</string>
+    <string name="today">today</string>
+    <string name="yesterday">yesterday</string>
+    <string name="session">%1$s · %2$d of %3$d exercises</string>
+    <string name="other_training">Another training</string>
+    <string name="remove_title">Delete this training?</string>
+    <string name="remove">Delete</string>
+    <string name="keep">Keep</string>
+    <string name="sync_title">Several devices</string>
+    <string name="sync_explained">Choose on every device the same folder, one that another app such as SambaLite synchronises. Your trainings are in there as a file that can be read.</string>
+    <string name="sync_folder">Folder: %1$s</string>
+    <string name="sync_state">Last read: %1$s, other devices: %2$d</string>
+    <string name="sync_failed">The folder cannot be reached. Your trainings are kept on this device, but are not synchronised.</string>
+    <string name="sync_broken">The file %1$s in the shared folder is damaged. What its device has added is missing here. Delete it in the folder, then its device writes it again.</string>
+    <string name="sync_choose">Choose folder</string>
+    <string name="sync_stop">Stop synchronising</string>
 </resources>

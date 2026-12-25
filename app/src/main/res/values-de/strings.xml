@@ -29,4 +29,26 @@
     <string name="silent">Der Ton dieses Geräts ist aus. Das Einzählen ist nicht zu hören.</string>
     <string name="finished">Geschafft!</string>
     <string name="finished_about">%s ist beendet.</string>
+    <string name="history">Verlauf</string>
+    <string name="history_empty">Noch kein Training. Sobald du die erste Übung geschafft hast, steht es hier.</string>
+    <plurals name="this_week">
+        <item quantity="one">Diese Woche: %1$d Training, %2$s</item>
+        <item quantity="other">Diese Woche: %1$d Trainings, zuletzt: %2$s</item>
+    </plurals>
+    <string name="last_training">Letztes Training: %1$s</string>
+    <string name="today">heute</string>
+    <string name="yesterday">gestern</string>
+    <string name="session">%1$s · %2$d von %3$d Übungen</string>
+    <string name="other_training">Anderes Training</string>
+    <string name="remove_title">Dieses Training löschen?</string>
+    <string name="remove">Löschen</string>
+    <string name="keep">Behalten</string>
+    <string name="sync_title">Mehrere Geräte</string>
+    <string name="sync_explained">Wähle auf jedem Gerät denselben Ordner, einen, den eine andere App wie SambaLite abgleicht. Deine Trainings liegen dort lesbar als Datei.</string>
+    <string name="sync_folder">Ordner: %1$s</string>
+    <string name="sync_state">Zuletzt gelesen: %1$s Uhr, andere Geräte: %2$d</string>
+    <string name="sync_failed">Der Ordner ist nicht erreichbar. Deine Trainings bleiben auf diesem Gerät gespeichert, werden aber nicht abgeglichen.</string>
+    <string name="sync_broken">Die Datei %1$s im gemeinsamen Ordner ist beschädigt. Was ihr Gerät ergänzt hat, fehlt hier. Lösche sie im Ordner, dann schreibt ihr Gerät sie neu.</string>
+    <string name="sync_choose">Ordner wählen</string>
+    <string name="sync_stop">Nicht mehr abgleichen</string>
 </resources>

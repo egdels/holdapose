@@ -3,22 +3,27 @@
 
 package de.schliweb.holdapose
 
+import android.app.Application
 import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import de.schliweb.holdapose.core.Course
 import de.schliweb.holdapose.core.Plan
 import de.schliweb.holdapose.core.Run
+import de.schliweb.holdapose.core.Session
+import java.time.LocalDateTime
+import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** What is on the screen; goes on when the device is turned. */
-class TrainingModel : ViewModel() {
+class TrainingModel(private val app: Application) : AndroidViewModel(app) {
+    var history by mutableStateOf(false)
     /** Null: the list of all plans. */
     var plan by mutableStateOf<Plan?>(null)
     var run by mutableStateOf<Run?>(null)
@@ -30,6 +35,8 @@ class TrainingModel : ViewModel() {
         private set
     private var player: Player? = null
     private var clock: Job? = null
+    /** The training under way, as it is remembered. */
+    private var session: Session? = null
 
     private fun now() = SystemClock.elapsedRealtime()
 
@@ -38,6 +45,9 @@ class TrainingModel : ViewModel() {
         player = Player()
         run = Run(Course(plan.steps), now())
         time = 0
+        session = Session(
+            randomId(), LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES), plan.name, 0, plan.exercises.size,
+        )
         paused = false
         tick()
     }
@@ -49,9 +59,19 @@ class TrainingModel : ViewModel() {
             while (time < run.course.end) {
                 run.due(now())?.let { player?.play(it) }
                 time = run.time(now())
+                remember(run)
                 delay(30)
             }
+            FolderSync.start(app)
         }
+    }
+
+    /** After every finished exercise, so that nothing is lost, however the training ends. */
+    private fun remember(run: Run) {
+        val before = session ?: return
+        val done = run.done(now())
+        if (done <= before.done) return
+        session = before.copy(done = done).also { app.history.merge(listOf(it)) }
     }
 
     fun pause() {
@@ -80,6 +100,8 @@ class TrainingModel : ViewModel() {
         player?.release()
         player = null
         run = null
+        if (session != null) FolderSync.start(app)
+        session = null
     }
 
     override fun onCleared() = stop()

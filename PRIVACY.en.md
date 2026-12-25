@@ -11,14 +11,32 @@ christian.kierdorf@schliweb.de.
 
 ## In short
 
-HoldAPose collects no data. It asks for no permissions, not even for the
+HoldAPose sends data to nobody. It asks for no permissions, not even for the
 internet, and therefore cannot send anything. There is no account, no
 statistics, no advertising and no tracking.
 
 ## What the app stores on your device
 
-Only the language, if you have chosen one. It does not record when or what you
-train. When you uninstall the app, everything is gone.
+- **Trainings**: day and time, which training, and how many exercises you
+  finished. You see them in the menu under **History** and can delete each of
+  them. Of a deleted one only a random identifier is left, so that another
+  device does not bring it back.
+- **Settings**: the folder for several devices, a random identifier of this
+  device, and the language if you have chosen one.
+
+All of this is excluded from Android's backup and device transfer.
+
+## The folder for several devices
+
+Only if you choose such a folder, the app writes a file with your trainings
+into it and reads the files of your other devices. It is not encrypted: whoever
+can read the folder can see when you trained. The folder is not transferred by
+HoldAPose, but by the app you use for that.
+
+## Deleting
+
+When you uninstall the app, everything on the device is gone. Files in the
+folder for several devices stay; delete them there yourself.
 
 ## Changes
 
