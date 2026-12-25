@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Christian Kierdorf
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="language" translatable="false">de</string>
+    <string name="menu">Menü</string>
+    <string name="menu_help">Hilfe</string>
+    <string name="menu_privacy">Datenschutzerklärung</string>
+    <string name="menu_licenses">Lizenzhinweise</string>
+    <string name="like_the_phone">Wie das Handy</string>
+    <string name="close">Schließen</string>
+    <string name="trainings">Was möchtest du trainieren?</string>
+    <string name="size">%1$d Übungen · %2$d:%3$02d Min.</string>
+    <string name="advice">Ruhig atmen, langsam ausführen, bei deutlicher Schmerzverstärkung abbrechen. Ersetzt keine ärztliche oder physiotherapeutische Beratung.</string>
+    <string name="start">Starten</string>
+    <string name="back">Zurück</string>
+    <string name="both_sides">Links und rechts, je 30 Sekunden</string>
+    <string name="left">Linke Seite</string>
+    <string name="right">Rechte Seite</string>
+    <string name="get_ready">Mach dich bereit</string>
+    <string name="rest">Pause – gleich:</string>
+    <string name="now">Jetzt</string>
+    <string name="of">%1$d von %2$d</string>
+    <string name="pause">Anhalten</string>
+    <string name="go_on">Weiter</string>
+    <string name="skip">Nächste</string>
+    <string name="stop">Beenden</string>
+    <string name="paused">Angehalten</string>
+    <string name="silent">Der Ton dieses Geräts ist aus. Das Einzählen ist nicht zu hören.</string>
+    <string name="finished">Geschafft!</string>
+    <string name="finished_about">%s ist beendet.</string>
+</resources>

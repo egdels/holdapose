@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Christian Kierdorf
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="app_name" translatable="false">HoldAPose</string>
+    <string name="language" translatable="false">en</string>
+    <string name="menu">Menu</string>
+    <string name="menu_language" translatable="false">Sprache / Language</string>
+    <string name="menu_help">Help</string>
+    <string name="menu_privacy">Privacy policy</string>
+    <string name="menu_licenses">Licenses</string>
+    <string name="like_the_phone">Like the phone</string>
+    <string name="german" translatable="false">Deutsch</string>
+    <string name="english" translatable="false">English</string>
+    <string name="close">Close</string>
+    <string name="trainings">What do you want to train?</string>
+    <string name="size">%1$d exercises · %2$d:%3$02d min</string>
+    <string name="advice">Breathe calmly and move slowly. Stop if it hurts more. This does not replace medical or physiotherapeutic advice.</string>
+    <string name="start">Start</string>
+    <string name="back">Back</string>
+    <string name="both_sides">Left and right, 30 seconds each</string>
+    <string name="left">Left side</string>
+    <string name="right">Right side</string>
+    <string name="get_ready">Get ready</string>
+    <string name="rest">Rest – next:</string>
+    <string name="now">Now</string>
+    <string name="of">%1$d of %2$d</string>
+    <string name="pause">Pause</string>
+    <string name="go_on">Go on</string>
+    <string name="skip">Next</string>
+    <string name="stop">Stop</string>
+    <string name="paused">Paused</string>
+    <string name="silent">The sound of this device is off. You will not hear the counting.</string>
+    <string name="finished">Well done!</string>
+    <string name="finished_about">%s is finished.</string>
+</resources>
