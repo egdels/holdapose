@@ -33,13 +33,13 @@ import de.schliweb.holdapose.core.Side
 @Composable
 fun MovingFigure(exercise: Exercise, side: Side?, on: Color, modifier: Modifier = Modifier) {
     val part by rememberInfiniteTransition(label = "figure")
-        .animateFloat(0f, 1f, infiniteRepeatable(tween(Figure.PERIOD, easing = LinearEasing)), label = "sway")
-    FigureView(exercise.figure, side, on, modifier) { Figure.sway(part) }
+        .animateFloat(0f, 1f, infiniteRepeatable(tween(exercise.figure.period, easing = LinearEasing)), label = "sway")
+    FigureView(exercise.figure, side, on, modifier) { exercise.figure.moment(part) }
 }
 
 /** [figure] at [t], standing on the lower edge, as large as fits; [on] is the colour behind it. */
 @Composable
-fun FigureView(figure: Figure, side: Side?, on: Color, modifier: Modifier = Modifier, t: () -> Float = { 1f }) {
+fun FigureView(figure: Figure, side: Side?, on: Color, modifier: Modifier = Modifier, t: () -> Float = { figure.still }) {
     val near = MaterialTheme.colorScheme.primary
     // Of one colour also where two of them cross.
     val far = if (figure.front) near else near.copy(alpha = 0.4f).compositeOver(on)

@@ -43,7 +43,7 @@ Ask a doctor or physiotherapist first if you
   plank, raises the blood pressure for a while,
 - are pregnant.
 
-Warm up for 5 to 10 minutes, for example with a brisk walk.
+Warm up first: with **Warm up and loosen** or 5 to 10 minutes of brisk walking.
 
 ## While exercising
 

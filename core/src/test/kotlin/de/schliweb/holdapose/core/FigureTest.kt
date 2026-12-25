@@ -36,7 +36,7 @@ class FigureTest {
             val body = e.figure.at(i / 20f)
             for ((limb, bone) in listOf(body.nearArm to ARM, body.farArm to ARM, body.nearLeg to LEG, body.farLeg to LEG)) {
                 for ((a, b) in limb.take(3).zipWithNext()) {
-                    val foreshortened = e in setOf(Exercise.KNEE_SWAY, Exercise.SIDE_PLANK, Exercise.SIDE_SIT_UP, Exercise.CHILD)
+                    val foreshortened = e in setOf(Exercise.KNEE_SWAY, Exercise.SIDE_PLANK, Exercise.WALL_PRESS, Exercise.CHILD)
                     assertTrue((b - a).length <= bone + 1.6f, "$e at $i: ${(b - a).length} instead of $bone")
                     if (!foreshortened) assertTrue((b - a).length >= bone - 5, "$e at $i: ${(b - a).length} instead of $bone")
                 }
@@ -64,6 +64,14 @@ class FigureTest {
         for (e in Exercise.entries) for (l in Language.entries) assertTrue(e.title.text(l).isNotBlank() && e.how.text(l).endsWith("."))
     }
 
+    /** A circle has no jump at its end. */
+    @Test
+    fun circlesClose() {
+        for (e in listOf(Exercise.MARCH, Exercise.ARM_CIRCLES)) {
+            e.figure.at(0f).points().zip(e.figure.at(1f).points()) { a, b -> assertTrue((a - b).length < 0.01f, "$e") }
+        }
+    }
+
     /** For the eye: build/figures.png shows every exercise at its beginning, midway and at its end. */
     @Test
     fun drawAll() {
@@ -76,7 +84,7 @@ class FigureTest {
         g.fillRect(0, 0, image.width, image.height)
         for ((n, e) in Exercise.entries.withIndex()) for (k in 0..2) {
             val f = e.figure
-            val body = f.at(k / 2f)
+            val body = f.at(if (f.still < 1) k / 3f else k / 2f)
             val left = (n % 2 * 3 + k) * w
             val bottom = (n / 2 + 1) * h - 8
             g.setClip(left, bottom - h + 8, w - 6, h - 8)

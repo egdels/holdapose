@@ -34,7 +34,76 @@ private val downwards = Limb(66f, -30f, 1, Point(65f, -10f))
 private fun front(nearArm: Limb, farArm: Limb, shrug: Float = 0f) =
     Pose(60f, 8f, 90f, 90f, nearArm, farArm, downwards, Limb(54f, -30f, 1, Point(55f, -10f)), shrug = shrug)
 
+private fun Pose.tilted(head: Float) = Pose(hipX, hipY, torso, head, nearArm, farArm, nearLeg, farLeg, arch, shrug)
+
+/** Upright, seen from the side, looking to the left. */
+private fun aside(arm: Limb) = Limb(60f, -30f, 1, Point(60f, -10f)).let { Pose(60f, 8f, 90f, 92f, arm, arm, it, it) }
+
 enum class Exercise(val title: Words, val how: Words, val twoSided: Boolean, val figure: Figure) {
+    MARCH(
+        Words("Auf der Stelle gehen", "Walk on the spot"),
+        Words(
+            "Zügig und locker auf der Stelle gehen. Die Arme schwingen mit, die Füße rollen ab. Ruhig atmen.",
+            "Walk on the spot, briskly and loosely. The arms swing along, the feet roll. Breathe calmly.",
+        ),
+        false,
+        run {
+            val down = Limb(60f, 5f, -1, toes = 180f)
+            val up = Limb(57f, 21f, -1, toes = 195f)
+            fun pose(near: Limb, far: Limb, swing: Float) =
+                Pose(60f, 46.8f, 90f, 92f, Limb(60f + swing, 53f), Limb(60f - swing, 53f), near, far)
+            Figure(
+                listOf(pose(down, down, 0f), pose(up, down, 9f), pose(down, down, 0f), pose(down, up, -9f)),
+                FULL, circles = true, period = 2400,
+            )
+        },
+    ),
+    ARM_CIRCLES(
+        Words("Arme rückwärts kreisen", "Circle the arms backwards"),
+        Words(
+            "Erst einen Arm, dann beide langsam rückwärts kreisen: vorn hoch, nah am Kopf vorbei, hinten hinunter. Der Oberkörper bleibt ruhig. Nur so weit es ohne Schmerzen geht.",
+            "Slowly circle first one arm, then both backwards: up in front, close to the head, down behind. The upper body stays still. Only as far as it goes without pain.",
+        ),
+        false,
+        Figure(
+            listOf(Limb(60f, 11f, swings = true), Limb(31f, 40f, swings = true), Limb(60f, 69f, swings = true), Limb(89f, 40f, swings = true))
+                .map(::aside),
+            HALF, NONE, circles = true, period = 6000,
+        ),
+    ),
+    NECK(
+        Words("Nacken dehnen", "Stretch the neck"),
+        Words(
+            "Kopf langsam zu dieser Seite neigen, nicht drehen und nicht mit der Hand ziehen. Den anderen Arm sanft nach unten schieben. 15 Sekunden halten, lösen, wiederholen.",
+            "Slowly tilt the head to this side, without turning it or pulling with the hand. Gently push the other arm down. Hold for 15 seconds, release, repeat.",
+        ),
+        true,
+        Figure(
+            front(Limb(73f, 12f), Limb(47f, 13f, -1)), front(Limb(73f, 12f), Limb(45f, 11.5f, -1)).tilted(62f),
+            HALF, NONE, front = true, shows = Side.LEFT,
+        ),
+    ),
+    CHEST(
+        Words("Arme nach hinten dehnen", "Stretch the arms back"),
+        Words(
+            "Aufrecht stehen. Arme zur Seite und sanft nach hinten führen, Handflächen nach oben. 20 bis 30 Sekunden halten, nicht ins Hohlkreuz gehen.",
+            "Stand upright. Bring the arms to the sides and gently back, palms up. Hold for 20 to 30 seconds, do not hollow your back.",
+        ),
+        false, Figure(aside(Limb(60f, 11f)), aside(Limb(86f, 28f, swings = true)), HALF, NONE),
+    ),
+    WALL_PRESS(
+        Words("Von der Wand wegdrücken", "Press away from the wall"),
+        Words(
+            "Eine Fußlänge vor der Wand stehen, Rücken anlehnen, Ellbogen auf Schulterhöhe an die Wand. Mit den Ellbogen den Rücken von der Wand wegdrücken, 5 Sekunden halten, lösen.",
+            "Stand one foot's length from a wall, lean your back on it, elbows at shoulder height against it. Press your back away from the wall with the elbows, hold for 5 seconds, release.",
+        ),
+        false,
+        run {
+            val feet = Limb(54f, 5f, -1)
+            val arm = Limb(46f, 72f, 1, Point(33.5f, 77f))
+            Figure(Pose(43.8f, 45.9f, 104f, 98f, arm, arm, feet, feet), Pose(46.5f, 46f, 96f, 92f, arm, arm, feet, feet), FULL, WALL)
+        },
+    ),
     TENSE(
         Words("Bauchspannung", "Tense the belly"),
         Words(
@@ -186,21 +255,6 @@ enum class Exercise(val title: Words, val how: Words, val twoSided: Boolean, val
             )
         },
     ),
-    SIDE_SIT_UP(
-        Words("Seitliche Sit-ups", "Side sit-ups"),
-        Words(
-            "Auf dieser Seite liegen, Knie gebeugt. Oberkörper langsam nur wenige Zentimeter seitlich heben und senken. Die Hand liegt locker am Kopf und zieht nicht.",
-            "Lie on this side, knees bent. Slowly raise the upper body sideways only a few centimetres and lower it. The hand rests loosely at the head and does not pull.",
-        ),
-        true,
-        run {
-            val knees = Limb(94f, 8f, 1, Point(81.5f, 5f), toes = 50f)
-            Figure(
-                Pose(62f, 6f, 180f, 178f, Limb(20f, 10f, 1, Point(31f, 19f)), Limb(53f, 4f, 1, Point(40.5f, 4f)), knees, knees),
-                Pose(62f, 6f, 162f, 156f, Limb(22.5f, 24.5f, 1, Point(34f, 30f)), Limb(53f, 4f, 1, Point(40.5f, 6f)), knees, knees, 2f), LOW,
-            )
-        },
-    ),
     LONG_SIDE_PLANK(
         Words("Seitliche Planke", "Side plank"),
         Words(
@@ -299,6 +353,12 @@ enum class Plan(
     /** What to know before starting. */
     val caution: Words? = null,
 ) {
+    WARM_UP(
+        Words("Aufwärmen und Lockern", "Warm up and loosen"), Words("Vor jedem Training, im Stehen", "Before every training, standing"),
+        listOf(
+            Exercise.MARCH, Exercise.SHOULDER_ROLL, Exercise.ARM_CIRCLES, Exercise.NECK, Exercise.CHEST, Exercise.WALL_PRESS,
+        ),
+    ),
     CORE(
         Words("Bauch und Rücken", "Belly and back"), Words("Sanfte Stabilität auf der Matte", "Gentle stability on the mat"),
         listOf(
@@ -316,7 +376,7 @@ enum class Plan(
         Words("Kräftiger Rücken", "Strong back"), Words("Fordernder: halten und heben", "More demanding: hold and raise"),
         listOf(
             Exercise.SHOULDER_ROLL, Exercise.CAT_COW, Exercise.PLANK, Exercise.BACK_LIFT,
-            Exercise.CHILD, Exercise.SIDE_SIT_UP, Exercise.LONG_SIDE_PLANK,
+            Exercise.CHILD, Exercise.LONG_SIDE_PLANK,
         ),
         Words(
             "Nur für einen gesunden Rücken und erst, wenn dir „Bauch und Rücken“ leicht fällt. Bei Osteoporose, hohem Blutdruck, Herz- oder Rückenleiden vorher ärztlich fragen.",

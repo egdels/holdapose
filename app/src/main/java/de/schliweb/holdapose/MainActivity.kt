@@ -117,6 +117,7 @@ private fun PlansScreen(onPlan: (Plan) -> Unit) {
 /** What stands for the whole plan in the list. */
 private val Plan.sign
     get() = when (this) {
+        Plan.WARM_UP -> Exercise.MARCH
         Plan.CORE -> Exercise.BRIDGE
         Plan.BACK -> Exercise.CAT_COW
         Plan.STRONG -> Exercise.PLANK

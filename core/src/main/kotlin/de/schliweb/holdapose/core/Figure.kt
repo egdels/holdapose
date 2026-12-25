@@ -58,17 +58,35 @@ class Body(
     val nearArm: List<Point>, val farArm: List<Point>, val nearLeg: List<Point>, val farLeg: List<Point>,
 )
 
-/** A movement from one pose to another and back. */
+/** A movement through the poses and back, or, if it [circles], from the last on to the first. */
 class Figure(
-    private val from: Pose, private val to: Pose, val height: Float,
+    private val poses: List<Pose>, val height: Float,
     val ground: Ground = Ground.MAT,
     /** Seen from the front or above, both shoulders and hips are apart. */
     val front: Boolean = false,
     /** For exercises with two sides: which one this is. The other is its mirror image. */
     val shows: Side = Side.RIGHT,
+    private val circles: Boolean = false,
+    /** Milliseconds for the whole movement. */
+    val period: Int = 5000,
 ) {
-    /** [t] from 0 to 1. */
-    fun at(t: Float, side: Side? = null): Body {
+    constructor(from: Pose, to: Pose, height: Float, ground: Ground = Ground.MAT, front: Boolean = false, shows: Side = Side.RIGHT) :
+        this(listOf(from, to), height, ground, front, shows)
+
+    /** Where in the movement to stop for a picture that does not move. */
+    val still = if (circles) 1f / poses.size else 1f
+
+    /** Where in the movement it is after [part] of the period, both from 0 to 1. */
+    fun moment(part: Float) = if (circles) part else sway(part)
+
+    /** [moment] from 0 to 1. */
+    fun at(moment: Float, side: Side? = null): Body {
+        val ways = if (circles) poses.size else poses.size - 1
+        val way = (moment * ways).toInt().coerceIn(0, ways - 1)
+        return between(poses[way], poses[(way + 1) % poses.size], moment * ways - way, side)
+    }
+
+    private fun between(from: Pose, to: Pose, t: Float, side: Side?): Body {
         val angle = mix(from.torso, to.torso, t)
         val up = direction(angle)
         val across = Point(up.y, -up.x)
@@ -117,7 +135,6 @@ class Figure(
 
     companion object {
         const val WIDTH = 120f
-        const val PERIOD = 5000 // milliseconds for there and back
 
         /** Slowly there, hold, and back; [part] of the period from 0 to 1. */
         fun sway(part: Float): Float {

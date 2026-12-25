@@ -46,7 +46,8 @@ Frage zuerst ärztlich oder physiotherapeutisch nach, wenn du
   treiben den Blutdruck vorübergehend hoch,
 - schwanger bist.
 
-Wärme dich 5 bis 10 Minuten auf, zum Beispiel mit zügigem Gehen.
+Wärme dich vorher auf: mit **Aufwärmen und Lockern** oder 5 bis 10 Minuten
+zügigem Gehen.
 
 ## Beim Üben
 

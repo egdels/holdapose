@@ -32,7 +32,6 @@ Sources:
 | Knee to chest | CSP | hands under the thigh, other foot on the floor |
 | Forearm plank on the knees, plank | AAOS-S | held for 30 seconds there, too; knees down if it is too hard, no sagging |
 | Raise the upper body | CC | a few inches, neck neutral; held **only for a few seconds** there, so resting is offered; legs stay down here |
-| Side sit-ups | **fitness sites only** | only a few centimetres, the hand does not pull |
 | Side plank, long | **none in full** | AAOS-S has the one with a bent leg and straightens it as the next step |
 | Shoulder rolls | TK | up, back and down, about 30 seconds there, too |
 | Squeeze the shoulder blades | AUK, AAOS-R | 5 seconds, no shrugging |
@@ -40,9 +39,15 @@ Sources:
 | Wall slide | NHS-L | free of pain |
 | Wall push-up | NHS-L | |
 | Pull the arm across | AAOS-R | hold the upper arm, **not the elbow** |
+| Walk on the spot | TK | to warm up |
+| Circle the arms backwards | TK | first one arm, then both, 30 to 60 seconds there |
+| Stretch the neck | TK | 15 seconds on each side there, without turning the head |
+| Stretch the arms back | TK | 20 to 30 seconds, no hollow back |
+| Press away from the wall | TK | 5 seconds, 4 to 5 times |
 
 **Left out on purpose**
 
+- *Side sit-ups*, lying on the side: only fitness sites describe them. Out until a professional has looked at them.
 - *Swaying the raised upper body from side to side, lying on the belly*: no health source describes it, and
   arching the back while bending it sideways loads the small joints of the spine.
 - *Wall angel*: no instructions by a health source found; the wall slide takes its place.
