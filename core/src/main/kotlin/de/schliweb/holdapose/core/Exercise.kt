@@ -55,19 +55,19 @@ enum class Exercise(val title: Words, val how: Words, val twoSided: Boolean, val
     BRIDGE(
         Words("Beckenheben", "Bridge"),
         Words(
-            "Füße hüftbreit aufstellen. Gesäß anspannen und Becken langsam anheben, kurz halten, langsam senken.",
-            "Feet on the floor, hip-width apart. Tense the buttocks, slowly raise the pelvis, hold briefly, slowly lower it.",
+            "Füße hüftbreit aufstellen. Gesäß anspannen und Becken langsam heben, höchstens bis Schultern, Becken und Knie eine Linie bilden. Nacken locker lassen.",
+            "Feet on the floor, hip-width apart. Tense the buttocks and slowly raise the pelvis, at most until shoulders, pelvis and knees are in line. Keep the neck loose.",
         ),
         false, Figure(back(), back(hipX = 58f, hipY = 22f, torso = 210f), LOW),
     ),
     BIRD_DOG(
         Words("Bird Dog (einfach)", "Bird dog (easy)"),
         Words(
-            "Im Vierfüßlerstand langsam den Arm dieser Seite oder das Bein gegenüber ausstrecken. Becken und Rücken ruhig halten.",
-            "On hands and knees, slowly stretch out the arm of this side or the opposite leg. Keep pelvis and back still.",
+            "Im Vierfüßlerstand langsam den Arm dieser Seite oder das Bein gegenüber ausstrecken, höchstens waagerecht. Rücken gerade, Blick zum Boden.",
+            "On hands and knees, slowly stretch out the arm of this side or the opposite leg, at most level. Back straight, look at the floor.",
         ),
         true,
-        Figure(fours(), fours(Limb(9.5f, 30f, -1, swings = true), Limb(111f, 30f, -1, toes = -20f), head = 148f), 54f, shows = Side.LEFT),
+        Figure(fours(), fours(Limb(9.5f, 30f, -1, swings = true), Limb(111f, 30f, -1, toes = -20f), head = 156f), 54f, shows = Side.LEFT),
     ),
     PELVIC_TILT(
         Words("Beckenkippen", "Pelvic tilt"),
@@ -88,8 +88,8 @@ enum class Exercise(val title: Words, val how: Words, val twoSided: Boolean, val
     SIDE_PLANK(
         Words("Seitstütz auf den Knien", "Side plank on the knees"),
         Words(
-            "Auf dieser Seite liegen, Knie gebeugt, Unterarm unter der Schulter. Becken leicht anheben und halten.",
-            "Lie on this side, knees bent, forearm under the shoulder. Raise the pelvis slightly and hold it.",
+            "Auf dieser Seite liegen, Knie gebeugt, Ellbogen genau unter der Schulter. Becken leicht heben. Schulter weg vom Ohr. Zwischendurch absetzen ist gut.",
+            "Lie on this side, knees bent, elbow right under the shoulder. Raise the pelvis slightly. Shoulder away from the ear. Putting it down in between is fine.",
         ),
         true,
         run {
@@ -118,16 +118,16 @@ enum class Exercise(val title: Words, val how: Words, val twoSided: Boolean, val
     CAT_COW(
         Words("Katze und Kuh", "Cat and cow"),
         Words(
-            "Im Vierfüßlerstand den Rücken langsam rund machen, Kopf senken, dann sanft durchhängen lassen und nach vorn schauen.",
-            "On hands and knees, slowly round your back and lower the head, then gently let the back sink and look ahead.",
+            "Im Vierfüßlerstand den Rücken langsam rund machen, dann sanft durchhängen lassen. Nur so weit es angenehm ist, Blick zum Boden.",
+            "On hands and knees, slowly round your back, then gently let it sink. Only as far as is comfortable, look at the floor.",
         ),
-        false, Figure(fours(arch = -6f, head = 210f), fours(arch = 5f, head = 150f), 54f),
+        false, Figure(fours(arch = -6f, head = 205f), fours(arch = 4f, head = 168f), 54f),
     ),
     CHILD(
         Words("Kindhaltung", "Child's pose"),
         Words(
-            "Auf die Fersen setzen, Oberkörper nach vorn ablegen, Arme lang nach vorn. Ruhig in den Rücken atmen.",
-            "Sit on your heels, rest your upper body forward, arms long in front of you. Breathe calmly into your back.",
+            "Aus dem Knien das Gesäß Richtung Fersen senken, Oberkörper nach vorn ablegen, Arme lang. Nur so weit es angenehm ist, ruhig atmen.",
+            "From kneeling, lower your bottom towards the heels, rest your upper body forward, arms long. Only as far as is comfortable, breathe calmly.",
         ),
         false,
         run {
@@ -139,16 +139,16 @@ enum class Exercise(val title: Words, val how: Words, val twoSided: Boolean, val
     KNEE_TO_CHEST(
         Words("Knie zur Brust", "Knee to chest"),
         Words(
-            "Rückenlage. Das Knie mit den Händen sanft zur Brust ziehen, das andere Bein bleibt aufgestellt. Schultern locker lassen.",
-            "Lie on your back. Gently pull the knee to your chest with your hands, the other foot stays on the floor. Keep the shoulders loose.",
+            "Rückenlage, beide Füße aufgestellt. Ein Knie mit den Händen unter dem Oberschenkel sanft zur Brust holen, langsam zurück.",
+            "Lie on your back, both feet on the floor. With your hands under the thigh, gently bring one knee to your chest, slowly back.",
         ),
-        true, Figure(back(), back(Limb(55f, 20f), nearLeg = Limb(73f, 20f, toes = 40f)), LOW),
+        true, Figure(back(), back(Limb(57f, 14f), nearLeg = Limb(73f, 20f, toes = 40f)), LOW),
     ),
     KNEE_PLANK(
         Words("Unterarmstütz auf den Knien", "Forearm plank on the knees"),
         Words(
-            "Unterarme unter den Schultern, Knie am Boden. Bauch anspannen, Becken anheben, bis der Rücken gerade ist, und halten.",
-            "Forearms under the shoulders, knees on the floor. Tense the belly, raise the pelvis until the back is straight, and hold.",
+            "Ellbogen unter den Schultern, Knie am Boden. Bauch anspannen, Becken heben, bis der Rücken gerade ist. Nicht durchhängen, weiteratmen.",
+            "Elbows under the shoulders, knees on the floor. Tense the belly, raise the pelvis until the back is straight. Do not sag, keep breathing.",
         ),
         false,
         run {
@@ -160,8 +160,8 @@ enum class Exercise(val title: Words, val how: Words, val twoSided: Boolean, val
     PLANK(
         Words("Planke", "Plank"),
         Words(
-            "Unterarme unter den Schultern, Zehen aufstellen. Bauch und Gesäß anspannen, Knie heben, bis der Körper gerade ist, und halten.",
-            "Forearms under the shoulders, toes on the floor. Tense belly and buttocks, raise the knees until the body is straight, and hold.",
+            "Ellbogen unter den Schultern, Bauch und Gesäß anspannen, Knie heben, bis der Körper gerade ist. Weiteratmen. Hängt das Becken durch: Knie ablegen.",
+            "Elbows under the shoulders, tense belly and buttocks, raise the knees until the body is straight. Keep breathing. If the pelvis sags: knees down.",
         ),
         false,
         run {
@@ -174,54 +174,38 @@ enum class Exercise(val title: Words, val how: Words, val twoSided: Boolean, val
     BACK_LIFT(
         Words("Oberkörper heben", "Raise the upper body"),
         Words(
-            "Bauchlage, Arme nach vorn. Oberkörper und Arme anheben und angehoben lassen. Blick zum Boden, weiteratmen.",
-            "Lie on your belly, arms forward. Raise the upper body and the arms and keep them raised. Look at the floor, keep breathing.",
+            "Bauchlage. Oberkörper und Arme nur wenige Zentimeter heben und halten, Blick zum Boden, weiteratmen. Zwischendurch ablegen ist gut. Leichter: Arme neben dem Körper.",
+            "Lie on your belly. Raise upper body and arms only a few centimetres and hold, look at the floor, keep breathing. Resting in between is fine. Easier: arms beside the body.",
         ),
         false,
         run {
             val leg = Limb(109.8f, 5f)
             Figure(
                 Pose(68f, 6f, 180f, 162f, Limb(7f, 4f, -1), Limb(7f, 4f, -1), leg, leg),
-                Pose(68f, 6f, 162f, 152f, Limb(8f, 14f, -1), Limb(8f, 14f, -1), leg, leg, 3f), LOW,
-            )
-        },
-    ),
-    BACK_LIFT_SWAY(
-        Words("Oberkörper schwenken", "Sway the raised upper body"),
-        Words(
-            "Bauchlage, Oberkörper und Arme anheben. Lang gestreckt und schwebend langsam nach links und rechts bewegen.",
-            "Lie on your belly, raise the upper body and the arms. Stretched long and floating, slowly move to the left and right.",
-        ),
-        false,
-        run {
-            fun pose(angle: Float, nearArm: Limb, farArm: Limb) =
-                Pose(68f, 33f, angle, angle, nearArm, farArm, Limb(109f, 38f, 1, Point(89f, 38f)), Limb(109f, 28f, 1, Point(89f, 28f)))
-            Figure(
-                pose(168f, Limb(9.5f, 54.7f, -1), Limb(5.7f, 37.1f)), pose(192f, Limb(5.7f, 28.9f, -1), Limb(9.5f, 11.3f)),
-                66f, MAT_FROM_ABOVE, front = true,
+                Pose(68f, 6f, 168f, 160f, Limb(8f, 9f, -1), Limb(8f, 9f, -1), leg, leg, 2f), LOW,
             )
         },
     ),
     SIDE_SIT_UP(
         Words("Seitliche Sit-ups", "Side sit-ups"),
         Words(
-            "Auf dieser Seite liegen, Knie gebeugt, obere Hand am Kopf. Oberkörper langsam seitlich anheben und wieder senken.",
-            "Lie on this side, knees bent, upper hand at your head. Slowly raise the upper body sideways and lower it again.",
+            "Auf dieser Seite liegen, Knie gebeugt. Oberkörper langsam nur wenige Zentimeter seitlich heben und senken. Die Hand liegt locker am Kopf und zieht nicht.",
+            "Lie on this side, knees bent. Slowly raise the upper body sideways only a few centimetres and lower it. The hand rests loosely at the head and does not pull.",
         ),
         true,
         run {
             val knees = Limb(94f, 8f, 1, Point(81.5f, 5f), toes = 50f)
             Figure(
                 Pose(62f, 6f, 180f, 178f, Limb(20f, 10f, 1, Point(31f, 19f)), Limb(53f, 4f, 1, Point(40.5f, 4f)), knees, knees),
-                Pose(62f, 6f, 150f, 143f, Limb(26f, 33f, 1, Point(38f, 35f)), Limb(53f, 4f, 1, Point(40.5f, 9f)), knees, knees, 3f), LOW,
+                Pose(62f, 6f, 162f, 156f, Limb(22.5f, 24.5f, 1, Point(34f, 30f)), Limb(53f, 4f, 1, Point(40.5f, 6f)), knees, knees, 2f), LOW,
             )
         },
     ),
     LONG_SIDE_PLANK(
         Words("Seitliche Planke", "Side plank"),
         Words(
-            "Auf dieser Seite liegen, Beine lang, Unterarm unter der Schulter. Becken heben, bis der Körper gerade ist, und halten.",
-            "Lie on this side, legs long, forearm under the shoulder. Raise the pelvis until the body is straight, and hold.",
+            "Auf dieser Seite liegen, Beine lang, Ellbogen genau unter der Schulter. Becken heben, bis der Körper gerade ist, weiteratmen. Zu schwer: Knie beugen und ablegen.",
+            "Lie on this side, legs long, elbow right under the shoulder. Raise the pelvis until the body is straight, keep breathing. Too hard: bend the knees and put them down.",
         ),
         true,
         run {
@@ -244,8 +228,8 @@ enum class Exercise(val title: Words, val how: Words, val twoSided: Boolean, val
     SHOULDER_BLADES(
         Words("Schulterblätter zusammenziehen", "Squeeze the shoulder blades"),
         Words(
-            "Aufrecht stehen, Ellbogen angewinkelt. Ellbogen nach hinten ziehen und die Schulterblätter zusammenführen, kurz halten, lösen.",
-            "Stand upright, elbows bent. Pull the elbows back and bring the shoulder blades together, hold briefly, release.",
+            "Aufrecht stehen, Ellbogen angewinkelt. Schulterblätter nach hinten und unten zusammenziehen, 5 Sekunden halten, lösen. Schultern nicht zu den Ohren ziehen.",
+            "Stand upright, elbows bent. Draw the shoulder blades back, down and together, hold for 5 seconds, release. Do not pull the shoulders up to the ears.",
         ),
         false,
         run {
@@ -257,25 +241,27 @@ enum class Exercise(val title: Words, val how: Words, val twoSided: Boolean, val
     SIDE_RAISE(
         Words("Arme seitlich heben", "Raise the arms sideways"),
         Words(
-            "Aufrecht stehen. Beide Arme langsam zur Seite bis auf Schulterhöhe heben und langsam senken. Schultern tief lassen.",
-            "Stand upright. Slowly raise both arms sideways to shoulder height and slowly lower them. Keep the shoulders low.",
+            "Aufrecht stehen, Daumen nach oben. Arme langsam seitlich und etwas nach vorn heben, höchstens bis Schulterhöhe und nur ohne Schmerzen, langsam senken.",
+            "Stand upright, thumbs up. Slowly raise the arms sideways and slightly forward, at most to shoulder height and only without pain, slowly lower them.",
         ),
         false,
         Figure(
             front(Limb(73f, 11f), Limb(47f, 11f, -1)),
-            front(Limb(98.5f, 41f, swings = true), Limb(21.5f, 41f, -1, swings = true)), HALF, NONE, front = true,
+            front(Limb(98f, 37f, swings = true), Limb(22f, 37f, -1, swings = true)), HALF, NONE, front = true,
         ),
     ),
-    WALL_ANGEL(
-        Words("Wandengel", "Wall angel"),
+    WALL_SLIDE(
+        Words("Hände an der Wand hochschieben", "Wall slide"),
         Words(
-            "Mit dem Rücken an der Wand stehen, Arme angewinkelt an der Wand. Arme langsam nach oben schieben und zurück.",
-            "Stand with your back against a wall, arms bent against it. Slowly slide the arms up and back down.",
+            "Nah vor der Wand stehen, Hände an der Wand. Hände langsam nach oben schieben, nur so weit es ohne Schmerzen geht, und zurück.",
+            "Stand close to a wall, hands against it. Slowly slide the hands up, only as far as it goes without pain, and back down.",
         ),
         false,
-        Figure(
-            front(Limb(86f, 49f, -1), Limb(34f, 49f)), front(Limb(80f, 67f, -1), Limb(40f, 67f)), HALF, NONE, front = true,
-        ),
+        run {
+            val feet = Limb(57.5f, 5f, 1, toes = 180f)
+            fun pose(hand: Limb) = Pose(57f, 46.5f, 90f, 95f, hand, hand, feet, feet)
+            Figure(pose(Limb(33.5f, 71f)), pose(Limb(33.5f, 95f)), FULL, WALL)
+        },
     ),
     WALL_PUSH_UP(
         Words("Wandliegestütz", "Wall push-up"),
@@ -295,20 +281,24 @@ enum class Exercise(val title: Words, val how: Words, val twoSided: Boolean, val
     ARM_ACROSS(
         Words("Arm vor die Brust ziehen", "Pull the arm across"),
         Words(
-            "Den Arm dieser Seite gestreckt vor die Brust führen und mit dem anderen Arm sanft heranziehen. Schulter tief lassen.",
-            "Bring the arm of this side straight across your chest and gently pull it closer with the other arm. Keep the shoulder low.",
+            "Den Arm dieser Seite vor die Brust führen und mit der anderen Hand am Oberarm sanft heranziehen, nicht am Ellbogen. Schulter tief lassen.",
+            "Bring the arm of this side across your chest and gently pull it closer with the other hand on the upper arm, not on the elbow. Keep the shoulder low.",
         ),
         true,
         Figure(
-            front(Limb(43f, 32f), Limb(54f, 36f, 1, Point(46f, 26.5f))),
-            front(Limb(39.5f, 38f), Limb(55f, 41f, 1, Point(47f, 27f))),
+            front(Limb(43f, 32f), Limb(61f, 37f, 1, Point(53f, 27f))),
+            front(Limb(39.5f, 38f), Limb(61f, 41f, 1, Point(54f, 28f))),
             HALF, NONE, front = true, shows = Side.LEFT,
         ),
     ),
 }
 
 /** What is trained in one go. */
-enum class Plan(val title: Words, val about: Words, val exercises: List<Exercise>) {
+enum class Plan(
+    val title: Words, val about: Words, val exercises: List<Exercise>,
+    /** What to know before starting. */
+    val caution: Words? = null,
+) {
     CORE(
         Words("Bauch und Rücken", "Belly and back"), Words("Sanfte Stabilität auf der Matte", "Gentle stability on the mat"),
         listOf(
@@ -326,14 +316,18 @@ enum class Plan(val title: Words, val about: Words, val exercises: List<Exercise
         Words("Kräftiger Rücken", "Strong back"), Words("Fordernder: halten und heben", "More demanding: hold and raise"),
         listOf(
             Exercise.SHOULDER_ROLL, Exercise.CAT_COW, Exercise.PLANK, Exercise.BACK_LIFT,
-            Exercise.BACK_LIFT_SWAY, Exercise.CHILD, Exercise.SIDE_SIT_UP, Exercise.LONG_SIDE_PLANK,
+            Exercise.CHILD, Exercise.SIDE_SIT_UP, Exercise.LONG_SIDE_PLANK,
+        ),
+        Words(
+            "Nur für einen gesunden Rücken und erst, wenn dir „Bauch und Rücken“ leicht fällt. Bei Osteoporose, hohem Blutdruck, Herz- oder Rückenleiden vorher ärztlich fragen.",
+            "Only for a healthy back, and once “Belly and back” is easy for you. With osteoporosis, high blood pressure, or a heart or back condition, ask a doctor first.",
         ),
     ),
     SHOULDERS(
         Words("Schultern", "Shoulders"), Words("Im Stehen, mit einer freien Wand", "Standing, with a free wall"),
         listOf(
             Exercise.SHOULDER_ROLL, Exercise.SHOULDER_BLADES, Exercise.SIDE_RAISE,
-            Exercise.WALL_ANGEL, Exercise.WALL_PUSH_UP, Exercise.ARM_ACROSS,
+            Exercise.WALL_SLIDE, Exercise.WALL_PUSH_UP, Exercise.ARM_ACROSS,
         ),
     );
 

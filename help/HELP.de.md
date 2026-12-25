@@ -35,7 +35,35 @@ Sie zeigt die Bewegung langsam und immer wieder. Übernimm nicht ihr Tempo,
 sondern dein eigenes. Bei Übungen für eine Seite zeigt sie die Seite, die
 gerade dran ist.
 
-## Bitte beachten
+## Bevor du anfängst
 
-Atme ruhig, bewege dich langsam und höre auf, wenn Schmerzen deutlich stärker
-werden. Die App ersetzt keine ärztliche oder physiotherapeutische Beratung.
+Frage zuerst ärztlich oder physiotherapeutisch nach, wenn du
+
+- akute oder ungeklärte Schmerzen hast, verletzt warst oder operiert wurdest,
+- Osteoporose, einen Bandscheibenvorfall oder ein anderes Rücken- oder
+  Schulterleiden hast,
+- hohen Blutdruck oder eine Herzkrankheit hast: Halteübungen wie die Planke
+  treiben den Blutdruck vorübergehend hoch,
+- schwanger bist.
+
+Wärme dich 5 bis 10 Minuten auf, zum Beispiel mit zügigem Gehen.
+
+## Beim Üben
+
+- **30 Sekunden sind kein Muss.** Setze ab, sobald du die Haltung nicht mehr
+  sauber halten kannst, und mach weiter, wenn es wieder geht.
+- Atme weiter und halte nie die Luft an.
+- Bewege dich langsam und nur so weit, wie es angenehm ist.
+- Halte den Nacken gerade, der Blick folgt dem Rücken.
+
+## Wann du aufhören musst
+
+**Sofort aufhören** bei Schmerzen, Schwindel, Übelkeit, Enge in der Brust,
+starker Atemnot, Kribbeln oder Taubheit.
+
+**Notruf 112** bei Rückenschmerzen zusammen mit Schwäche, Kribbeln oder
+Taubheit in beiden Beinen, Taubheit im Genital- oder Afterbereich, Problemen
+mit Blase oder Darm, Schmerzen in der Brust oder nach einem schweren Unfall.
+
+Die App ersetzt keine ärztliche oder physiotherapeutische Beratung. Womit die
+Übungen verglichen wurden, steht in EXERCISES.md beim Quelltext.

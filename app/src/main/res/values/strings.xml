@@ -15,7 +15,7 @@
     <string name="close">Close</string>
     <string name="trainings">What do you want to train?</string>
     <string name="size">%1$d exercises · %2$d:%3$02d min</string>
-    <string name="advice">Breathe calmly and move slowly. Stop if it hurts more. This does not replace medical or physiotherapeutic advice.</string>
+    <string name="advice">Move slowly, keep breathing and rest whenever you need to. Stop if it hurts. This does not replace medical or physiotherapeutic advice. More under Help.</string>
     <string name="start">Start</string>
     <string name="back">Back</string>
     <string name="both_sides">Left and right, 30 seconds each</string>

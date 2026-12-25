@@ -1,0 +1,54 @@
+# Where the exercises come from
+
+On 25 December 2026 every exercise was compared with public instructions. That was done by the developer
+with the help of an AI, **not by a doctor or physiotherapist**. An exercise without a source is marked.
+
+Sources:
+
+- **AAOS-S**: American Academy of Orthopaedic Surgeons, [Spine Conditioning Program](https://www.orthoinfo.org/en/recovery/spine-conditioning-program)
+- **AAOS-R**: the same, [Rotator Cuff and Shoulder Conditioning Program](https://www.orthoinfo.org/recovery/rotator-cuff-and-shoulder-conditioning-program)
+- **CSP**: Chartered Society of Physiotherapy, [Video exercises for back pain](https://www.csp.org.uk/conditions/back-pain/video-exercises-back-pain)
+- **STH**: South Tees Hospitals NHS, [lying](https://www.southtees.nhs.uk/services/back-pain/backtracks/lying-exercises/) and [kneeling](https://www.southtees.nhs.uk/services/back-pain/backtracks/kneeling-exercises/) exercises (names and pictures, no text)
+- **AUK**: Arthritis UK, [Exercises for the shoulders](https://www.arthritis-uk.org/information-and-support/living-with-arthritis/health-and-wellbeing/exercising-with-arthritis/exercises-for-healthy-joints/exercises-for-the-shoulders/)
+- **CC**: Cleveland Clinic, [The superman exercise](https://health.clevelandclinic.org/got-back-pain-how-the-superman-exercise-can-help)
+- **MSD**: MSD Manuals, [Standing shoulder scaption](https://www.msdmanuals.com/home/multimedia/video/standing-shoulder-scaption) *
+- **NHS-L**: leaflets of [Wrightington, Wigan and Leigh](https://www.wwl.nhs.uk/pdfreader/accessiblePDF/cnv-wwl-68ca8bcead92a5.12189098), [Leicestershire](https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK16-Rotator-Cuff-Related-Shoulder-Pain.pdf) and [Mersey and West Lancashire](https://so.merseywestlancs.nhs.uk/leaflets/download/sthk-685934c8162cb7.58911395) *
+
+\* only seen as an excerpt in a search, not read in full.
+
+| Exercise | Source | What was taken from it, or differs |
+|---|---|---|
+| Tense the belly | AAOS-S | held for 15 seconds there |
+| Heel slide | CSP | back stays still |
+| Bridge | AAOS-S | up to a straight line, neck loose; held for 15 seconds there |
+| Bird dog | AAOS-S | arm at shoulder height, back flat; there arm and leg together, here one of them, which is easier |
+| Pelvic tilt | CSP | |
+| Dead bug (simplified) | **none** | easier form; only the full one, with opposite arm and leg, was found |
+| Side plank on the knees | AAOS-S | elbow under the shoulder, no shrugging; held for 15 seconds there |
+| Knee sway | STH, NHS-L | shoulders stay down |
+| Cat and cow | STH, AAOS-S | "cat camels"; look at the floor |
+| Child's pose | STH, AAOS-S | only as far as is comfortable |
+| Knee to chest | CSP | hands under the thigh, other foot on the floor |
+| Forearm plank on the knees, plank | AAOS-S | held for 30 seconds there, too; knees down if it is too hard, no sagging |
+| Raise the upper body | CC | a few inches, neck neutral; held **only for a few seconds** there, so resting is offered; legs stay down here |
+| Side sit-ups | **fitness sites only** | only a few centimetres, the hand does not pull |
+| Side plank, long | **none in full** | AAOS-S has the one with a bent leg and straightens it as the next step |
+| Shoulder rolls | **none** | common, without load |
+| Squeeze the shoulder blades | AUK, AAOS-R | 5 seconds, no shrugging |
+| Raise the arms sideways | MSD, AAOS-R | thumbs up, slightly forward, not above the shoulder, free of pain |
+| Wall slide | NHS-L | free of pain |
+| Wall push-up | NHS-L | |
+| Pull the arm across | AAOS-R | hold the upper arm, **not the elbow** |
+
+**Left out on purpose**
+
+- *Swaying the raised upper body from side to side, lying on the belly*: no health source describes it, and
+  arching the back while bending it sideways loads the small joints of the spine.
+- *Wall angel*: no instructions by a health source found; the wall slide takes its place.
+
+**General advice** in the app: when to stop and when to call for help follows the
+[NHS](https://www.nhs.uk/conditions/back-pain/) and the
+[Royal Osteoporosis Society](https://theros.org.uk/information-and-support/exercise/how-to-exercise-safely-for-bones/),
+breathing and blood pressure the
+[British Heart Foundation](https://www.bhf.org.uk/informationsupport/heart-matters-magazine/activity/exercise-for-blood-pressure) *,
+warming up the AAOS.

@@ -33,7 +33,34 @@ The volume is the one for media. Music from another app goes on playing.
 It shows the movement slowly, over and over. Do not follow its pace but your
 own. In exercises for one side it shows the side whose turn it is.
 
-## Please note
+## Before you start
 
-Breathe calmly, move slowly and stop if pain clearly gets worse. The app does
-not replace medical or physiotherapeutic advice.
+Ask a doctor or physiotherapist first if you
+
+- have acute or unexplained pain, were injured or had an operation,
+- have osteoporosis, a slipped disc or another back or shoulder condition,
+- have high blood pressure or a heart condition: holding a position, as in the
+  plank, raises the blood pressure for a while,
+- are pregnant.
+
+Warm up for 5 to 10 minutes, for example with a brisk walk.
+
+## While exercising
+
+- **You need not last 30 seconds.** Rest as soon as you cannot hold the
+  position properly any more, and go on when you can.
+- Keep breathing and never hold your breath.
+- Move slowly and only as far as is comfortable.
+- Keep the neck straight, in line with the back.
+
+## When you have to stop
+
+**Stop at once** if you feel pain, dizziness, nausea, tightness in the chest,
+severe shortness of breath, tingling or numbness.
+
+**Call the emergency number** if back pain comes with weakness, tingling or
+numbness in both legs, numbness around the genitals or anus, trouble with
+bladder or bowels, chest pain, or after a serious accident.
+
+The app does not replace medical or physiotherapeutic advice. What the
+exercises were compared with is in EXERCISES.md next to the source code.

@@ -21,6 +21,8 @@ Needs JDK 25 and the Android SDK.
 | `app` | the Android app |
 | `help` | the help texts, shown in the app |
 
+`EXERCISES.md` says which public instructions each exercise was compared with. Look for a source before adding a new one.
+
 **A new exercise** is one entry in `Exercise.kt`: its texts and two poses, between which the figure moves.
 The test draws it. Then add it to a plan in the same file.
 

@@ -120,7 +120,7 @@ private val Plan.sign
         Plan.CORE -> Exercise.BRIDGE
         Plan.BACK -> Exercise.CAT_COW
         Plan.STRONG -> Exercise.PLANK
-        Plan.SHOULDERS -> Exercise.WALL_ANGEL
+        Plan.SHOULDERS -> Exercise.SIDE_RAISE
     }
 
 @Composable
@@ -138,7 +138,13 @@ private fun PlanScreen(plan: Plan, onBack: () -> Unit, onStart: () -> Unit) {
                 Text(stringResource(R.string.start), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             }
             LazyColumn(contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                item { Caption(size(plan), Modifier.padding(start = 16.dp, top = 8.dp)) }
+                plan.caution?.let { item { Notice(it.text(language)) } }
+                item {
+                    Column(Modifier.padding(16.dp, 8.dp), Arrangement.spacedBy(4.dp)) {
+                        Caption(size(plan))
+                        Caption(stringResource(R.string.advice))
+                    }
+                }
                 itemsIndexed(plan.exercises) { i, exercise ->
                     Area {
                         FigureView(
@@ -153,7 +159,6 @@ private fun PlanScreen(plan: Plan, onBack: () -> Unit, onStart: () -> Unit) {
                         if (exercise.twoSided) Caption(stringResource(R.string.both_sides))
                     }
                 }
-                item { Caption(stringResource(R.string.advice), Modifier.padding(16.dp, 8.dp)) }
             }
         }
     }

@@ -11,7 +11,7 @@
     <string name="close">Schließen</string>
     <string name="trainings">Was möchtest du trainieren?</string>
     <string name="size">%1$d Übungen · %2$d:%3$02d Min.</string>
-    <string name="advice">Ruhig atmen, langsam ausführen, bei deutlicher Schmerzverstärkung abbrechen. Ersetzt keine ärztliche oder physiotherapeutische Beratung.</string>
+    <string name="advice">Langsam bewegen, weiteratmen, jederzeit absetzen. Bei Schmerzen aufhören. Ersetzt keine ärztliche oder physiotherapeutische Beratung. Mehr dazu in der Hilfe.</string>
     <string name="start">Starten</string>
     <string name="back">Zurück</string>
     <string name="both_sides">Links und rechts, je 30 Sekunden</string>
