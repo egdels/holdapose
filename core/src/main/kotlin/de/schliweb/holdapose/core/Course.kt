@@ -72,7 +72,7 @@ class Run(val course: Course, now: Long) {
     /** How many exercises are finished, with both sides where there are two. What was skipped is not. */
     fun done(now: Long): Int {
         val time = time(now)
-        return course.parts.filter { it.work }.groupBy { it.step.exercise }.values
+        return course.parts.filter { it.work }.groupBy { it.step.place }.values
             .count { parts -> parts.all { it.end <= time && it.number !in skipped } }
     }
 

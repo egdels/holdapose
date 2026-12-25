@@ -46,12 +46,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import de.schliweb.holdapose.core.Course
 import de.schliweb.holdapose.core.Part
-import de.schliweb.holdapose.core.Plan
 import de.schliweb.holdapose.core.Side
+import de.schliweb.holdapose.core.Training
 import kotlinx.coroutines.delay
 
 @Composable
-fun TrainingScreen(plan: Plan, course: Course, model: TrainingModel) {
+fun TrainingScreen(plan: Training, course: Course, model: TrainingModel) {
     BackHandler { model.stop() }
     val part = course.at(model.time)
     if (part != null && !model.paused) KeepScreenOn()
@@ -153,7 +153,7 @@ private fun Buttons(model: TrainingModel) = Row(Modifier.fillMaxWidth(), Arrange
 }
 
 @Composable
-private fun Finished(plan: Plan, onClose: () -> Unit) = Column(
+private fun Finished(plan: Training, onClose: () -> Unit) = Column(
     Modifier.fillMaxSize().verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
     Alignment.CenterHorizontally,
 ) {

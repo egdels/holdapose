@@ -28,6 +28,16 @@ The volume is the one for media. Music from another app goes on playing.
 - While the training runs, the screen stays on. When paused, it may go off.
 - If you leave the app or switch the screen off, the training pauses.
 
+## Trainings of your own
+
+- Tap the button at the very end of the first page, or **New training** in the
+  menu, give it a name and choose exercises. Each may be there more than once.
+- The arrows change the order, the cross takes an exercise out.
+- To change or delete it, open the training and tap **Edit**. What you have
+  already trained with it stays in the history.
+- Start with something easy, alternate demanding and loosening exercises, and
+  remember to warm up.
+
 ## History
 
 - In the menu under **History** are your trainings by day. One counts from the
@@ -45,6 +55,8 @@ The volume is the one for media. Music from another app goes on playing.
 - HoldAPose reads the folder when you open the app and writes to it after every
   training. When that arrives on the other device depends on the app that
   synchronises the folder.
+- Your own trainings are synchronised, too. If you change one on two devices
+  before they are synchronised, only one of the changes stays.
 - If you delete a training, it disappears on all devices.
 - If a file in the folder is damaged, it is not used. If it stays so,
   HoldAPose tells you which one. Nothing is lost on any device.

@@ -14,7 +14,10 @@
     <string name="english" translatable="false">English</string>
     <string name="close">Close</string>
     <string name="trainings">What do you want to train?</string>
-    <string name="size">%1$d exercises · %2$d:%3$02d min</string>
+    <plurals name="size">
+        <item quantity="one">%1$d exercise · %2$d:%3$02d min</item>
+        <item quantity="other">%1$d exercises · %2$d:%3$02d min</item>
+    </plurals>
     <string name="advice">Move slowly, keep breathing and rest whenever you need to. Stop if it hurts. This does not replace medical or physiotherapeutic advice. More under Help.</string>
     <string name="start">Start</string>
     <string name="back">Back</string>
@@ -55,4 +58,23 @@
     <string name="sync_broken">The file %1$s in the shared folder is damaged. What its device has added is missing here. Delete it in the folder, then its device writes it again.</string>
     <string name="sync_choose">Choose folder</string>
     <string name="sync_stop">Stop synchronising</string>
+    <string name="put_together">Put together a training of your own</string>
+    <string name="new_training">New training</string>
+    <string name="own_training">My training</string>
+    <string name="edit">Edit</string>
+    <string name="name">Name</string>
+    <string name="nothing_chosen">No exercise yet</string>
+    <string name="add">Add exercises</string>
+    <string name="save">Save</string>
+    <string name="done">Done</string>
+    <string name="chosen">Chosen: %1$d</string>
+    <string name="times">%1$d×</string>
+    <string name="both_sides_short">Left and right</string>
+    <string name="up">Move up: %1$s</string>
+    <string name="down">Move down: %1$s</string>
+    <string name="take_out">Take out: %1$s</string>
+    <string name="remove_own">Delete training</string>
+    <string name="discard_title">Discard the changes?</string>
+    <string name="discard">Discard</string>
+    <string name="go_on_editing">Go on editing</string>
 </resources>

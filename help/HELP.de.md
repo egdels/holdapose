@@ -29,6 +29,18 @@ Die Lautstärke ist die für Medien. Musik aus einer anderen App läuft weiter.
   ausgehen.
 - Verlässt du die App oder schaltest den Bildschirm aus, hält das Training an.
 
+## Eigene Trainings
+
+- Tippe auf den Knopf ganz unten auf der ersten Seite oder im Menü auf **Neues
+  Training**, gib einen Namen ein und wähle Übungen aus. Jede darf auch
+  mehrmals vorkommen.
+- Mit den Pfeilen änderst du die Reihenfolge, mit dem Kreuz nimmst du eine
+  Übung heraus.
+- Zum Ändern oder Löschen öffne das Training und tippe auf **Bearbeiten**. Was
+  du damit schon trainiert hast, bleibt im Verlauf.
+- Fange leicht an, wechsle fordernde und lockere Übungen ab und denke ans
+  Aufwärmen.
+
 ## Verlauf
 
 - Im Menü unter **Verlauf** stehen deine Trainings nach Tagen. Eines zählt ab
@@ -46,6 +58,8 @@ Die Lautstärke ist die für Medien. Musik aus einer anderen App läuft weiter.
 - HoldAPose liest den Ordner, wenn du die App öffnest, und schreibt nach jedem
   Training hinein. Wann es auf dem anderen Gerät ankommt, hängt von der App ab,
   die den Ordner abgleicht.
+- Auch eigene Trainings werden abgeglichen. Änderst du eines auf zwei Geräten,
+  bevor sie abgeglichen sind, bleibt nur eine der Änderungen.
 - Löschst du ein Training, verschwindet es auf allen Geräten.
 - Ist eine Datei im Ordner beschädigt, wird sie nicht übernommen. Bleibt sie
   es, sagt HoldAPose dir, welche. Auf jedem Gerät bleibt alles erhalten.

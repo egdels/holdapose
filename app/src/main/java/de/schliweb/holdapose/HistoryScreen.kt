@@ -32,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import de.schliweb.holdapose.core.Book
 import de.schliweb.holdapose.core.Language
 import de.schliweb.holdapose.core.Plan
 import de.schliweb.holdapose.core.Session
@@ -54,8 +55,8 @@ private fun day(date: LocalDate): String = when (LocalDate.now().toEpochDay() - 
 /** One quiet line; nothing before the first training. */
 @Composable
 fun LatelyLine(modifier: Modifier) {
-    val sessions by LocalContext.current.history.sessions.collectAsStateWithLifecycle()
-    val lately = lately(sessions, LocalDate.now()) ?: return
+    val book by LocalContext.current.history.book.collectAsStateWithLifecycle()
+    val lately = lately(book.sessions, LocalDate.now()) ?: return
     Caption(
         if (lately.week == 0) stringResource(R.string.last_training, day(lately.last))
         else pluralStringResource(R.plurals.this_week, lately.week, lately.week, day(lately.last)),
@@ -67,8 +68,8 @@ fun LatelyLine(modifier: Modifier) {
 fun HistoryScreen(onBack: () -> Unit) {
     BackHandler(onBack = onBack)
     val context = LocalContext.current
-    val sessions by context.history.sessions.collectAsStateWithLifecycle()
-    val days = remember(sessions) { byDay(sessions) }
+    val book by context.history.book.collectAsStateWithLifecycle()
+    val days = remember(book) { byDay(book.sessions) }
     var remove by remember { mutableStateOf<Session?>(null) }
     remove?.let { session ->
         AlertDialog(
@@ -77,7 +78,7 @@ fun HistoryScreen(onBack: () -> Unit) {
             text = { Text(title(session) + "\n" + about(session)) },
             confirmButton = {
                 MainButton(stringResource(R.string.remove)) {
-                    context.history.merge(listOf(session.removed()))
+                    context.history.merge(Book(listOf(session.removed())))
                     FolderSync.start(context)
                     remove = null
                 }
@@ -117,7 +118,7 @@ fun HistoryScreen(onBack: () -> Unit) {
 /** A plan that only a newer HoldAPose on another device knows has no name here. */
 @Composable
 private fun title(session: Session) =
-    Plan.entries.firstOrNull { it.name == session.plan }?.title?.text(language) ?: stringResource(R.string.other_training)
+    Plan.entries.firstOrNull { it.name == session.plan }?.title?.text(language) ?: session.title.ifEmpty { stringResource(R.string.other_training) }
 
 @Composable
 private fun about(session: Session) =

@@ -11,10 +11,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import de.schliweb.holdapose.core.Book
 import de.schliweb.holdapose.core.Course
-import de.schliweb.holdapose.core.Plan
+import de.schliweb.holdapose.core.OwnPlan
 import de.schliweb.holdapose.core.Run
 import de.schliweb.holdapose.core.Session
+import de.schliweb.holdapose.core.Training
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.Job
@@ -25,7 +27,9 @@ import kotlinx.coroutines.launch
 class TrainingModel(private val app: Application) : AndroidViewModel(app) {
     var history by mutableStateOf(false)
     /** Null: the list of all plans. */
-    var plan by mutableStateOf<Plan?>(null)
+    var plan by mutableStateOf<Training?>(null)
+    /** The own training that is being put together. */
+    var draft by mutableStateOf<Draft?>(null)
     var run by mutableStateOf<Run?>(null)
         private set
     /** Milliseconds since the start, without what was paused. */
@@ -40,13 +44,14 @@ class TrainingModel(private val app: Application) : AndroidViewModel(app) {
 
     private fun now() = SystemClock.elapsedRealtime()
 
-    fun start(plan: Plan) {
+    fun start(plan: Training) {
         stop()
         player = Player()
         run = Run(Course(plan.steps), now())
         time = 0
         session = Session(
-            randomId(), LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES), plan.name, 0, plan.exercises.size,
+            randomId(), LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES), plan.id, 0, plan.exercises.size,
+            (plan as? OwnPlan)?.name.orEmpty(),
         )
         paused = false
         tick()
@@ -71,7 +76,15 @@ class TrainingModel(private val app: Application) : AndroidViewModel(app) {
         val before = session ?: return
         val done = run.done(now())
         if (done <= before.done) return
-        session = before.copy(done = done).also { app.history.merge(listOf(it)) }
+        session = before.copy(done = done).also { app.history.merge(Book(listOf(it))) }
+    }
+
+    /** Puts [plan] in place of the one with its id. */
+    fun keep(plan: OwnPlan) {
+        app.history.merge(Book(plans = listOf(plan)))
+        this.plan = plan.takeUnless { it.removed }
+        draft = null
+        FolderSync.start(app)
     }
 
     fun pause() {

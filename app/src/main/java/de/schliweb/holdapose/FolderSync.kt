@@ -9,10 +9,11 @@ import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import android.util.Log
+import de.schliweb.holdapose.core.Book
 import de.schliweb.holdapose.core.PATIENCE
-import de.schliweb.holdapose.core.Session
 import de.schliweb.holdapose.core.export
 import de.schliweb.holdapose.core.imported
+import de.schliweb.holdapose.core.merged
 import java.io.FileNotFoundException
 import java.io.IOException
 import java.time.LocalTime
@@ -90,7 +91,7 @@ object FolderSync {
             val theirs = read.values.filterNotNull()
             val late = System.currentTimeMillis() - PATIENCE.toMillis()
             val broken = read.keys.filter { read[it] == null && it.changed < late }.minOfOrNull { it.name }
-            context.history.merge(theirs.flatten())
+            context.history.merge(theirs.fold(Book(), ::merged))
             write(context, folder, files[own]?.uri, "holdapose-$own.txt")
             SyncState(name(folder), LocalTime.now(), theirs.size, broken = broken)
         } catch (e: Exception) {
@@ -128,7 +129,7 @@ object FolderSync {
     }
 
     /** Null if it cannot be read, perhaps because it is just being written: the next time sees it. */
-    private fun read(context: Context, uri: Uri): List<Session>? = try {
+    private fun read(context: Context, uri: Uri): Book? = try {
         text(context, uri)?.let(::imported)
     } catch (e: IOException) {
         Log.w("HoldAPose", "not readable: $uri", e)
@@ -142,7 +143,7 @@ object FolderSync {
         context.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
 
     private fun write(context: Context, folder: Uri, existing: Uri?, name: String) {
-        val text = export(context.history.sessions.value)
+        val text = export(context.history.book.value)
         // Unchanged files are left alone, so that the other app has nothing to do.
         if (existing != null && text(context, existing) == text) return
         val resolver = context.contentResolver

@@ -10,7 +10,10 @@
     <string name="like_the_phone">Wie das Handy</string>
     <string name="close">Schließen</string>
     <string name="trainings">Was möchtest du trainieren?</string>
-    <string name="size">%1$d Übungen · %2$d:%3$02d Min.</string>
+    <plurals name="size">
+        <item quantity="one">%1$d Übung · %2$d:%3$02d Min.</item>
+        <item quantity="other">%1$d Übungen · %2$d:%3$02d Min.</item>
+    </plurals>
     <string name="advice">Langsam bewegen, weiteratmen, jederzeit absetzen. Bei Schmerzen aufhören. Ersetzt keine ärztliche oder physiotherapeutische Beratung. Mehr dazu in der Hilfe.</string>
     <string name="start">Starten</string>
     <string name="back">Zurück</string>
@@ -51,4 +54,23 @@
     <string name="sync_broken">Die Datei %1$s im gemeinsamen Ordner ist beschädigt. Was ihr Gerät ergänzt hat, fehlt hier. Lösche sie im Ordner, dann schreibt ihr Gerät sie neu.</string>
     <string name="sync_choose">Ordner wählen</string>
     <string name="sync_stop">Nicht mehr abgleichen</string>
+    <string name="put_together">Eigenes Training zusammenstellen</string>
+    <string name="new_training">Neues Training</string>
+    <string name="own_training">Mein Training</string>
+    <string name="edit">Bearbeiten</string>
+    <string name="name">Name</string>
+    <string name="nothing_chosen">Noch keine Übung</string>
+    <string name="add">Übungen hinzufügen</string>
+    <string name="save">Speichern</string>
+    <string name="done">Fertig</string>
+    <string name="chosen">Ausgewählt: %1$d</string>
+    <string name="times">%1$d×</string>
+    <string name="both_sides_short">Links und rechts</string>
+    <string name="up">Nach oben: %1$s</string>
+    <string name="down">Nach unten: %1$s</string>
+    <string name="take_out">Herausnehmen: %1$s</string>
+    <string name="remove_own">Training löschen</string>
+    <string name="discard_title">Änderungen verwerfen?</string>
+    <string name="discard">Verwerfen</string>
+    <string name="go_on_editing">Weiter bearbeiten</string>
 </resources>

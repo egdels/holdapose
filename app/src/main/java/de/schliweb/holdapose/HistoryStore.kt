@@ -5,7 +5,7 @@ package de.schliweb.holdapose
 
 import android.util.AtomicFile
 import android.util.Log
-import de.schliweb.holdapose.core.Session
+import de.schliweb.holdapose.core.Book
 import de.schliweb.holdapose.core.export
 import de.schliweb.holdapose.core.imported
 import de.schliweb.holdapose.core.merged
@@ -15,27 +15,27 @@ import java.io.IOException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-/** All trainings, in one file that is replaced as a whole. */
+/** All trainings done and put together, in one file that is replaced as a whole. */
 class HistoryStore(private val folder: File) {
     private val file = AtomicFile(File(folder, "history.txt"))
     private val state = MutableStateFlow(read())
-    val sessions: StateFlow<List<Session>> = state
+    val book: StateFlow<Book> = state
 
-    private fun read(): List<Session> = try {
+    private fun read(): Book = try {
         imported(file.readFully().toString(Charsets.UTF_8))
     } catch (_: FileNotFoundException) {
-        emptyList()
+        Book()
     } catch (e: IllegalArgumentException) {
         // Never overwrite what cannot be read.
         Log.e("HoldAPose", "history.txt cannot be read, kept aside", e)
         file.baseFile.copyTo(File(folder, "history-${System.currentTimeMillis()}.broken"))
-        emptyList()
+        Book()
     }
 
-    /** What is here already stays, unless one of [sessions] is newer. */
+    /** What is here already stays, unless what is in [other] is newer. */
     @Synchronized
-    fun merge(sessions: List<Session>) {
-        val all = merged(state.value, sessions)
+    fun merge(other: Book) {
+        val all = merged(state.value, other)
         if (all == state.value) return
         state.value = all
         try {

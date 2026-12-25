@@ -364,11 +364,24 @@ enum class Exercise(val title: Words, val how: Words, val twoSided: Boolean, val
 }
 
 /** What is trained in one go. */
-enum class Plan(
-    val title: Words, val about: Words, val exercises: List<Exercise>,
+/** Something to train: one of the [Plan]s, or an [OwnPlan]. */
+interface Training {
+    val id: String
+    val title: Words
+    val about: Words?
+    val exercises: List<Exercise>
     /** What to know before starting. */
-    val caution: Words? = null,
-) {
+    val caution: Words?
+    val steps: List<Step>
+        get() = exercises.flatMapIndexed { i, e ->
+            if (e.twoSided) Side.entries.map { Step(e, it, i) } else listOf(Step(e, null, i))
+        }
+}
+
+enum class Plan(
+    override val title: Words, override val about: Words, override val exercises: List<Exercise>,
+    override val caution: Words? = null,
+) : Training {
     WARM_UP(
         Words("Aufwärmen und Lockern", "Warm up and loosen"), Words("Vor jedem Training, im Stehen", "Before every training, standing"),
         listOf(
@@ -408,9 +421,13 @@ enum class Plan(
     );
 
     /** An exercise with two sides counts twice. */
-    val steps: List<Step> get() = exercises.flatMap { e ->
-        if (e.twoSided) Side.entries.map { Step(e, it) } else listOf(Step(e, null))
+    override val id get() = name
+
+    companion object {
+        /** Exercises that are only in the plan for a healthy back. */
+        val demanding: Set<Exercise> = STRONG.exercises.toSet() - entries.filter { it != STRONG }.flatMap { it.exercises }.toSet()
     }
 }
 
-data class Step(val exercise: Exercise, val side: Side?)
+/** [place] is that of the exercise in its training: the same one may be there twice. */
+data class Step(val exercise: Exercise, val side: Side?, val place: Int = 0)

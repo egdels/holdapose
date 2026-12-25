@@ -47,14 +47,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.schliweb.holdapose.core.Course
 import de.schliweb.holdapose.core.Exercise
+import de.schliweb.holdapose.core.OwnPlan
 import de.schliweb.holdapose.core.Plan
+import de.schliweb.holdapose.core.Training
 
 class MainActivity : ComponentActivity() {
     override fun attachBaseContext(base: Context) = super.attachBaseContext(Tongue.wrap(base))
@@ -81,23 +85,27 @@ private fun App(model: TrainingModel = viewModel(), turning: () -> Boolean) {
     }
     val plan = model.plan
     val run = model.run
+    val draft = model.draft
     when {
         model.history -> HistoryScreen { model.history = false }
-        plan == null -> PlansScreen({ model.history = true }) { model.plan = it }
-        run == null -> PlanScreen(plan, { model.plan = null }) { model.start(plan) }
+        draft != null -> EditScreen(draft, { model.draft = null }, model::keep) { model.keep(it.removed()) }
+        plan == null -> PlansScreen({ model.history = true }, { model.draft = Draft(null) }) { model.plan = it }
+        run == null -> PlanScreen(plan, { model.plan = null }, { model.draft = Draft(it) }) { model.start(plan) }
         else -> TrainingScreen(plan, run.course, model)
     }
 }
 
 @Composable
-private fun PlansScreen(onHistory: () -> Unit, onPlan: (Plan) -> Unit) {
+private fun PlansScreen(onHistory: () -> Unit, onNew: () -> Unit, onPlan: (Training) -> Unit) {
     var page by rememberSaveable { mutableStateOf<Page?>(null) }
     var languages by rememberSaveable { mutableStateOf(false) }
     var devices by rememberSaveable { mutableStateOf(false) }
+    val book by LocalContext.current.history.book.collectAsStateWithLifecycle()
+    val own = book.plans.filter { it.exercises.isNotEmpty() }.sortedBy { it.name.lowercase() }
     page?.let { PageDialog(it) { page = null } }
     if (languages) LanguageDialog { languages = false }
     if (devices) DevicesDialog { devices = false }
-    Scaffold(topBar = { TopBar(onHistory, { devices = true }, { languages = true }) { page = it } }) { edges ->
+    Scaffold(topBar = { TopBar(onNew, onHistory, { devices = true }, { languages = true }) { page = it } }) { edges ->
         LazyColumn(
             Modifier.fillMaxSize().padding(edges).padding(horizontal = 16.dp),
             contentPadding = PaddingValues(bottom = 24.dp),
@@ -109,12 +117,12 @@ private fun PlansScreen(onHistory: () -> Unit, onPlan: (Plan) -> Unit) {
                     Caption(stringResource(R.string.trainings))
                 }
             }
-            items(Plan.entries) { plan ->
+            items(own + Plan.entries, { it.id }) { plan ->
                 Area(onClick = { onPlan(plan) }) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                         Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
                             Text(plan.title.text(language), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                            Text(plan.about.text(language))
+                            plan.about?.let { Text(it.text(language)) }
                             Caption(size(plan), Modifier.padding(top = 4.dp))
                         }
                         FigureView(
@@ -123,29 +131,31 @@ private fun PlansScreen(onHistory: () -> Unit, onPlan: (Plan) -> Unit) {
                     }
                 }
             }
+            item { PlainButton(stringResource(R.string.put_together), onClick = onNew) }
             item { Caption(stringResource(R.string.advice), Modifier.padding(16.dp, 8.dp)) }
         }
     }
 }
 
 /** What stands for the whole plan in the list. */
-private val Plan.sign
+private val Training.sign
     get() = when (this) {
         Plan.WARM_UP -> Exercise.MARCH
         Plan.CORE -> Exercise.BRIDGE
         Plan.BACK -> Exercise.CAT_COW
         Plan.STRONG -> Exercise.PLANK
         Plan.SHOULDERS -> Exercise.SIDE_RAISE
+        else -> exercises.first()
     }
 
 @Composable
-private fun size(plan: Plan): String {
+fun size(plan: Training): String {
     val seconds = (remember(plan) { Course(plan.steps) }.end / 1000).toInt()
-    return stringResource(R.string.size, plan.exercises.size, seconds / 60, seconds % 60)
+    return pluralStringResource(R.plurals.size, plan.exercises.size, plan.exercises.size, seconds / 60, seconds % 60)
 }
 
 @Composable
-private fun PlanScreen(plan: Plan, onBack: () -> Unit, onStart: () -> Unit) {
+private fun PlanScreen(plan: Training, onBack: () -> Unit, onEdit: (OwnPlan) -> Unit, onStart: () -> Unit) {
     BackHandler(onBack = onBack)
     Scaffold(topBar = { BackBar(plan.title.text(language), onBack) }) { edges ->
         Column(Modifier.fillMaxSize().padding(edges).padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
@@ -158,6 +168,7 @@ private fun PlanScreen(plan: Plan, onBack: () -> Unit, onStart: () -> Unit) {
                     Column(Modifier.padding(16.dp, 8.dp), Arrangement.spacedBy(4.dp)) {
                         Caption(size(plan))
                         Caption(stringResource(R.string.advice))
+                        if (plan is OwnPlan) PlainButton(stringResource(R.string.edit)) { onEdit(plan) }
                     }
                 }
                 itemsIndexed(plan.exercises) { i, exercise ->
@@ -181,8 +192,8 @@ private fun PlanScreen(plan: Plan, onBack: () -> Unit, onStart: () -> Unit) {
 
 /** White paper on the grey screen. */
 @Composable
-fun Area(onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) = Column(
-    Modifier.fillMaxWidth().clip(RoundedCornerShape(ROUND)).background(MaterialTheme.colorScheme.surfaceContainer)
+fun Area(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) = Column(
+    modifier.fillMaxWidth().clip(RoundedCornerShape(ROUND)).background(MaterialTheme.colorScheme.surfaceContainer)
         .then(if (onClick == null) Modifier else Modifier.clickable(onClick = onClick)).padding(16.dp),
     Arrangement.spacedBy(4.dp),
     content = content,
@@ -197,14 +208,17 @@ fun BackBar(title: String, onBack: () -> Unit) = TopAppBar(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun TopBar(onHistory: () -> Unit, onDevices: () -> Unit, onLanguage: () -> Unit, onPage: (Page) -> Unit) {
+private fun TopBar(onNew: () -> Unit, onHistory: () -> Unit, onDevices: () -> Unit, onLanguage: () -> Unit, onPage: (Page) -> Unit) {
     var open by remember { mutableStateOf(false) }
     TopAppBar(
         title = { Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold) },
         actions = {
             IconButton({ open = true }) { Icon(painterResource(R.drawable.ic_more), stringResource(R.string.menu)) }
             DropdownMenu(open, { open = false }) {
-                val entries = listOf(R.string.history to onHistory, R.string.sync_title to onDevices, R.string.menu_language to onLanguage)
+                val entries = listOf(
+                    R.string.new_training to onNew, R.string.history to onHistory, R.string.sync_title to onDevices,
+                    R.string.menu_language to onLanguage,
+                )
                 for ((title, action) in entries) {
                     DropdownMenuItem({ Text(stringResource(title)) }, {
                         open = false

@@ -21,6 +21,8 @@ statistics, no advertising and no tracking.
   finished. You see them in the menu under **History** and can delete each of
   them. Of a deleted one only a random identifier is left, so that another
   device does not bring it back.
+- **Trainings of your own**: their names and exercises, until you delete them.
+  In the history the name stays with what you have trained.
 - **Settings**: the folder for several devices, a random identifier of this
   device, and the language if you have chosen one.
 
@@ -28,8 +30,8 @@ All of this is excluded from Android's backup and device transfer.
 
 ## The folder for several devices
 
-Only if you choose such a folder, the app writes a file with your trainings
-into it and reads the files of your other devices. It is not encrypted: whoever
+Only if you choose such a folder, the app writes a file with your history
+and your own trainings into it and reads the files of your other devices. It is not encrypted: whoever
 can read the folder can see when you trained. The folder is not transferred by
 HoldAPose, but by the app you use for that.
 
