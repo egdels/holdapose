@@ -8,11 +8,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -122,7 +127,12 @@ private fun AddScreen(draft: Draft) {
     Scaffold(
         topBar = { BackBar(stringResource(R.string.add), close) },
         bottomBar = {
-            Row(Modifier.fillMaxWidth().padding(16.dp).padding(bottom = 24.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+            // Above the buttons of the system, and beside the camera.
+            val free = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
+            Row(
+                Modifier.fillMaxWidth().windowInsetsPadding(free).padding(16.dp, 8.dp),
+                Arrangement.SpaceBetween, Alignment.CenterVertically,
+            ) {
                 Caption(stringResource(R.string.chosen, draft.chosen.size))
                 MainButton(stringResource(R.string.done), onClick = close)
             }

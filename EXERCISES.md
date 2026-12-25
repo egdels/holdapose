@@ -14,6 +14,7 @@ Sources:
 - **LSB**: Bildungswerk des Landessportbundes Rheinland-Pfalz, [PraxisImpulse 09/2022](https://www.sportbund-rheinland.de/fileadmin/sportbund/user_upload/Downloads_Sonstige/Praxisimpulse/2022_Praxisimpulse/2022_09_Stabile_Koerpermitte.pdf) (German)
 - **WOR**: Worcestershire Acute Hospitals NHS Trust, [Core Stability 2](https://www.worcsacute.nhs.uk/leaflets/core-stability-2-physiotherapy/)
 - **KMN**: Kent and Medway NHS, [Physiotherapy strength exercise guide](https://www.kentmedwaymentalhealth.nhs.uk/media/2610/km1237-physiotherapy-strength-exercise-guide-1.pdf)
+- **UMM**: UMass Memorial Health, [Back Exercises: Knee Lift](https://www.ummhealth.org/health-library/back-exercises-knee-lift)
 - **CC**: Cleveland Clinic, [The superman exercise](https://health.clevelandclinic.org/got-back-pain-how-the-superman-exercise-can-help)
 - **MSD**: MSD Manuals, [Standing shoulder scaption](https://www.msdmanuals.com/home/multimedia/video/standing-shoulder-scaption) *
 - **NHS-L**: leaflets of [Wrightington, Wigan and Leigh](https://www.wwl.nhs.uk/pdfreader/accessiblePDF/cnv-wwl-68ca8bcead92a5.12189098), [Leicestershire](https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK16-Rotator-Cuff-Related-Shoulder-Pain.pdf) and [Mersey and West Lancashire](https://so.merseywestlancs.nhs.uk/leaflets/download/sthk-685934c8162cb7.58911395) *
@@ -27,7 +28,7 @@ Sources:
 | Bridge | AAOS-S | up to a straight line, neck loose; held for 15 seconds there |
 | Bird dog | AAOS-S, TK | at most level, back flat, neck long; there arm and leg together, here one of them, which is easier |
 | Pelvic tilt | CSP | |
-| Dead bug (simplified) | **none** | easier form; only the full one, with opposite arm and leg, was found |
+| Dead bug (simplified) | UMM | there called "knee lift": belly tense, one knee up, the other foot stays on the floor, held for 10 seconds; here the foot is raised only a few centimetres, which is less |
 | Side plank on the knees | AAOS-S | elbow under the shoulder, no shrugging; held for 15 seconds there |
 | Knee sway | STH, NHS-L | shoulders stay down |
 | Cat and cow | STH, AAOS-S | "cat camels"; look at the floor |
