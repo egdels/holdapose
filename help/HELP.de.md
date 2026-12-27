@@ -60,9 +60,17 @@ Die Lautstärke ist die für Medien. Musik aus einer anderen App läuft weiter.
   die den Ordner abgleicht.
 - Auch eigene Trainings werden abgeglichen. Änderst du eines auf zwei Geräten,
   bevor sie abgeglichen sind, bleibt nur eine der Änderungen.
-- Löschst du ein Training, verschwindet es auf allen Geräten.
+- Löschst du ein Training, verschwindet es auf allen Geräten, die noch in
+  Gebrauch sind. Die Datei eines Geräts, das du nicht mehr benutzt, oder einer
+  neu installierten App bleibt mit allem, was es wusste, im Ordner: Lösche sie
+  dort.
+- Ist der Ordner nicht erreichbar, steht das auf der ersten Seite. Deine
+  Trainings bleiben auf dem Gerät.
 - Ist eine Datei im Ordner beschädigt, wird sie nicht übernommen. Bleibt sie
-  es, sagt HoldAPose dir, welche. Auf jedem Gerät bleibt alles erhalten.
+  es, steht auf der ersten Seite, welche. Auf jedem Gerät bleibt alles
+  erhalten.
+- Hat ein anderes Gerät ein neueres HoldAPose, bittet die erste Seite darum,
+  dieses zu aktualisieren. Bis dahin fehlt hier, was das andere ergänzt hat.
 
 ## Die Figur
 

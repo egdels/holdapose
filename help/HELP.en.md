@@ -57,9 +57,15 @@ The volume is the one for media. Music from another app goes on playing.
   synchronises the folder.
 - Your own trainings are synchronised, too. If you change one on two devices
   before they are synchronised, only one of the changes stays.
-- If you delete a training, it disappears on all devices.
-- If a file in the folder is damaged, it is not used. If it stays so,
-  HoldAPose tells you which one. Nothing is lost on any device.
+- If you delete a training, it disappears on all devices that are still in
+  use. The file of a device you no longer use, or of an app installed anew,
+  stays in the folder with all it knew: delete it there.
+- If the folder cannot be reached, the first page says so. Your trainings
+  stay on the device.
+- If a file in the folder is damaged, it is not used. If it stays so, the
+  first page tells you which one. Nothing is lost on any device.
+- If another device has a newer HoldAPose, the first page asks you to update
+  this one. Until then, what the other has added is missing here.
 
 ## The figure
 

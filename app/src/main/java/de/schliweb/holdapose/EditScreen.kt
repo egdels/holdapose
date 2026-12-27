@@ -39,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import de.schliweb.holdapose.core.Exercise
 import de.schliweb.holdapose.core.OwnPlan
@@ -48,11 +49,12 @@ import de.schliweb.holdapose.core.Plan
 class Chosen(val key: Int, val exercise: Exercise)
 
 /** An own training while it is being put together; [before] is null for a new one. */
-class Draft(val before: OwnPlan?) {
-    var name by mutableStateOf(before?.name.orEmpty())
+class Draft(val before: OwnPlan?, name: String = before?.name.orEmpty(), exercises: List<Exercise> = before?.exercises.orEmpty()) {
+    var name by mutableStateOf(name)
     var adding by mutableStateOf(false)
     private var keys = 0
-    val chosen = before?.exercises.orEmpty().map { Chosen(keys++, it) }.toMutableStateList()
+    val chosen = exercises.map { Chosen(keys++, it) }.toMutableStateList()
+    private val base = before ?: OwnPlan(randomId(), 0, emptyList(), "")
 
     val changed get() = name != before?.name.orEmpty() || chosen.map { it.exercise } != before?.exercises.orEmpty()
 
@@ -63,10 +65,7 @@ class Draft(val before: OwnPlan?) {
     fun move(from: Int, to: Int) = chosen.add(to, chosen.removeAt(from))
 
     /** [unnamed] is the name if none was typed. */
-    fun plan(unnamed: String) = OwnPlan(
-        before?.id ?: randomId(), (before?.revision ?: 0) + 1, chosen.map { it.exercise.name },
-        OwnPlan.tidy(name).ifEmpty { unnamed },
-    )
+    fun plan(unnamed: String) = base.edited(chosen.map { it.exercise }, OwnPlan.tidy(name).ifEmpty { unnamed })
 }
 
 @Composable
@@ -101,7 +100,8 @@ fun EditScreen(draft: Draft, onClose: () -> Unit, onSave: (OwnPlan) -> Unit, onR
             itemsIndexed(draft.chosen, { _, it -> it.key }) { i, it ->
                 val title = it.exercise.title.text(language)
                 Area(Modifier.animateItem()) {
-                    ExerciseRow("${i + 1}. $title", it.exercise) {
+                    // A smaller figure leaves room for tools large enough not to miss.
+                    ExerciseRow("${i + 1}. $title", it.exercise, DpSize(48.dp, 36.dp)) {
                         Tool(R.drawable.ic_up, stringResource(R.string.up, title), i > 0) { draft.move(i, i - 1) }
                         Tool(R.drawable.ic_down, stringResource(R.string.down, title), i < draft.chosen.lastIndex) { draft.move(i, i + 1) }
                         Tool(R.drawable.ic_delete, stringResource(R.string.take_out, title)) { draft.chosen.remove(it) }
@@ -111,7 +111,10 @@ fun EditScreen(draft: Draft, onClose: () -> Unit, onSave: (OwnPlan) -> Unit, onR
             item("buttons") {
                 Row(Modifier.fillMaxWidth().padding(top = 8.dp), Arrangement.spacedBy(8.dp)) {
                     PlainButton(stringResource(R.string.add)) { draft.adding = true }
-                    MainButton(stringResource(R.string.save), enabled = draft.chosen.isNotEmpty()) { onSave(plan) }
+                    MainButton(stringResource(R.string.save), enabled = draft.chosen.isNotEmpty()) {
+                        // Nothing changed: no new state that would push aside what another device has changed.
+                        if (draft.changed) onSave(plan) else onClose()
+                    }
                 }
             }
             if (draft.before != null) item("remove") { PlainButton(stringResource(R.string.remove_own)) { removing = true } }
@@ -147,7 +150,7 @@ private fun AddScreen(draft: Draft) {
                 items(plan.exercises.filter(seen::add), { it.name }) { exercise ->
                     val times = draft.chosen.count { it.exercise == exercise }
                     Area(onClick = { draft.add(exercise) }) {
-                        ExerciseRow(exercise.title.text(language), exercise) {
+                        ExerciseRow(exercise.title.text(language), exercise, DpSize(64.dp, 48.dp)) {
                             if (times > 0) {
                                 Text(
                                     stringResource(R.string.times, times),
@@ -163,9 +166,9 @@ private fun AddScreen(draft: Draft) {
 }
 
 @Composable
-private fun ExerciseRow(title: String, exercise: Exercise, tools: @Composable () -> Unit) =
+private fun ExerciseRow(title: String, exercise: Exercise, figure: DpSize, tools: @Composable () -> Unit) =
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        FigureView(exercise.figure, null, MaterialTheme.colorScheme.surfaceContainer, Modifier.size(64.dp, 48.dp))
+        FigureView(exercise.figure, null, MaterialTheme.colorScheme.surfaceContainer, Modifier.size(figure))
         Column(Modifier.weight(1f)) {
             Text(title, fontWeight = FontWeight.Bold)
             if (exercise.twoSided) Caption(stringResource(R.string.both_sides_short))
@@ -175,7 +178,7 @@ private fun ExerciseRow(title: String, exercise: Exercise, tools: @Composable ()
 
 @Composable
 private fun Tool(icon: Int, text: String, enabled: Boolean = true, onClick: () -> Unit) =
-    IconButton(onClick, Modifier.size(40.dp), enabled) { Icon(painterResource(icon), text) }
+    IconButton(onClick, enabled = enabled) { Icon(painterResource(icon), text) }
 
 @Composable
 private fun Question(title: Int, yes: Int, no: Int, onNo: () -> Unit, onYes: () -> Unit) = AlertDialog(

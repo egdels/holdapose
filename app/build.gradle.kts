@@ -7,7 +7,11 @@ plugins {
 }
 
 val appVersion = providers.gradleProperty("appVersion").get()
-val versionParts = appVersion.split('.').map { it.toInt() } + listOf(0, 0, 0)
+// The version code is made of the three parts and has to grow with them: the last two stay below 100.
+require(Regex("""\d+\.\d{1,2}\.\d{1,2}""").matches(appVersion)) { "appVersion has to be like 1.2.3, the last two parts below 100: $appVersion" }
+val versionParts = appVersion.split('.').map { it.toInt() }
+// What is no release says so in its name: -rc1 for a pre-release, -trial.<commit> for a run started by hand.
+val versionSuffix = providers.gradleProperty("versionSuffix").getOrElse("")
 
 android {
     namespace = "de.schliweb.holdapose"
@@ -18,7 +22,7 @@ android {
         minSdk = 29
         targetSdk = 37
         versionCode = versionParts[0] * 10000 + versionParts[1] * 100 + versionParts[2]
-        versionName = appVersion
+        versionName = appVersion + versionSuffix
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

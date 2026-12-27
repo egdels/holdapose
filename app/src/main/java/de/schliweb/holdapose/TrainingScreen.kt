@@ -6,6 +6,7 @@ package de.schliweb.holdapose
 import android.media.AudioManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -106,10 +107,10 @@ private fun What(part: Part, course: Course, paused: Boolean, textHeight: Dp, mo
         )
     }
     MovingFigure(step.exercise, step.side, MaterialTheme.colorScheme.background, modifier.fillMaxWidth())
-    // Large type must not push the figure away.
+    // Large type must not push the figure away. Every exercise begins at its first line.
     Text(
         step.exercise.how.text(language),
-        Modifier.fillMaxWidth().heightIn(max = textHeight).verticalScroll(rememberScrollState()),
+        Modifier.fillMaxWidth().heightIn(max = textHeight).verticalScroll(remember(step) { ScrollState(0) }),
         style = MaterialTheme.typography.bodyLarge,
     )
     SoundOff()

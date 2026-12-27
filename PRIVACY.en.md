@@ -1,6 +1,6 @@
 # Privacy policy
 
-*HoldAPose for Android. Valid from 25 December 2026. The app shows this text
+*HoldAPose for Android. Valid from 27 December 2026. The app shows this text
 in the menu under Privacy policy.*
 
 ## Who is responsible
@@ -11,9 +11,11 @@ christian.kierdorf@schliweb.de.
 
 ## In short
 
-HoldAPose sends data to nobody. It asks for no permissions, not even for the
-internet, and therefore cannot send anything. There is no account, no
-statistics, no advertising and no tracking.
+HoldAPose sends data to nobody. It asks you for no permissions and has none
+for the internet, and therefore cannot send anything. The only permission in
+it is one of its own, which a part of Android's libraries adds to keep other
+apps out of the app's own messages; it gives access to nothing. There is no
+account, no statistics, no advertising and no tracking.
 
 ## What the app stores on your device
 
@@ -34,6 +36,11 @@ Only if you choose such a folder, the app writes a file with your history
 and your own trainings into it and reads the files of your other devices. It is not encrypted: whoever
 can read the folder can see when you trained. The folder is not transferred by
 HoldAPose, but by the app you use for that.
+
+Every device only writes its own file. A device you no longer use, or an app
+you installed anew, leaves its file behind, with all it knew, including
+trainings you deleted later on another device. Delete such a file in the
+folder yourself. If you delete one too many, its device writes it again.
 
 ## Deleting
 

@@ -3,7 +3,8 @@
      SPDX-License-Identifier: GPL-3.0-or-later -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- No permissions at all. -->
+    <!-- Asks for no permissions. The build adds one of the app's own, DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION,
+         with which androidx.core keeps other apps out of the app's own messages; it gives access to nothing. -->
     <application
         android:name=".HoldAPose"
         android:allowBackup="false"

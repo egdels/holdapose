@@ -83,9 +83,12 @@ private fun App(model: TrainingModel = viewModel(), turning: () -> Boolean) {
         FolderSync.start(context)
         onStopOrDispose { if (!turning()) model.pause() }
     }
-    val plan = model.plan
+    val book by context.history.book.collectAsStateWithLifecycle()
+    val chosen = model.plan
     val run = model.run
     val draft = model.draft
+    // An own training as it is now: another device may have changed or deleted it. Not while it is trained.
+    val plan = if (chosen is OwnPlan && run == null) book.plans.firstOrNull { it.id == chosen.id && it.exercises.isNotEmpty() } else chosen
     when {
         model.history -> HistoryScreen { model.history = false }
         draft != null -> EditScreen(draft, { model.draft = null }, model::keep) { model.keep(it.removed()) }
@@ -100,7 +103,10 @@ private fun PlansScreen(onHistory: () -> Unit, onNew: () -> Unit, onPlan: (Train
     var page by rememberSaveable { mutableStateOf<Page?>(null) }
     var languages by rememberSaveable { mutableStateOf(false) }
     var devices by rememberSaveable { mutableStateOf(false) }
-    val book by LocalContext.current.history.book.collectAsStateWithLifecycle()
+    val store = LocalContext.current.history
+    val book by store.book.collectAsStateWithLifecycle()
+    val unsaved by store.failed.collectAsStateWithLifecycle()
+    val sync by FolderSync.state.collectAsStateWithLifecycle()
     val own = book.plans.filter { it.exercises.isNotEmpty() }.sortedBy { it.name.lowercase() }
     page?.let { PageDialog(it) { page = null } }
     if (languages) LanguageDialog { languages = false }
@@ -111,6 +117,12 @@ private fun PlansScreen(onHistory: () -> Unit, onNew: () -> Unit, onPlan: (Train
             contentPadding = PaddingValues(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            // What went wrong is said where it is seen, not only where somebody has to look for it.
+            if (store.damaged) item { Notice(stringResource(R.string.history_damaged)) }
+            if (unsaved) item { Notice(stringResource(R.string.not_saved)) }
+            if (sync.failed || sync.broken != null || sync.newer) {
+                item { SyncNotices(sync) { PlainButton(stringResource(R.string.sync_title)) { devices = true } } }
+            }
             item {
                 Column(Modifier.padding(start = 16.dp, top = 8.dp), Arrangement.spacedBy(8.dp)) {
                     LatelyLine(Modifier.clickable(onClick = onHistory))

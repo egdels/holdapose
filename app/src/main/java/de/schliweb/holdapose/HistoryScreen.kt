@@ -3,6 +3,7 @@
 
 package de.schliweb.holdapose
 
+import android.text.format.DateFormat
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,7 +35,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.schliweb.holdapose.core.Book
-import de.schliweb.holdapose.core.Language
 import de.schliweb.holdapose.core.Plan
 import de.schliweb.holdapose.core.Session
 import de.schliweb.holdapose.core.byDay
@@ -42,14 +43,21 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-fun clock(language: Language): DateTimeFormatter = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(language.locale)
+/** The time of day as the phone writes it: in the app's language, but with 12 or 24 hours as set there. */
+@Composable
+fun clock(): DateTimeFormatter {
+    val context = LocalContext.current
+    val locale = Tongue.locale(context, language)
+    val hours = if (DateFormat.is24HourFormat(context)) "Hm" else "hm"
+    return remember(locale, hours) { DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, hours), locale) }
+}
 
 /** "today", "yesterday", or the date. */
 @Composable
 private fun day(date: LocalDate): String = when (LocalDate.now().toEpochDay() - date.toEpochDay()) {
     0L -> stringResource(R.string.today)
     1L -> stringResource(R.string.yesterday)
-    else -> date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(language.locale))
+    else -> date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(Tongue.locale(LocalContext.current, language)))
 }
 
 /** One quiet line; nothing before the first training. */
@@ -70,8 +78,9 @@ fun HistoryScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val book by context.history.book.collectAsStateWithLifecycle()
     val days = remember(book) { byDay(book.sessions) }
-    var remove by remember { mutableStateOf<Session?>(null) }
-    remove?.let { session ->
+    // By its uid, to outlive a turn of the device.
+    var remove by rememberSaveable { mutableStateOf<String?>(null) }
+    book.sessions.firstOrNull { it.uid == remove && !it.removed }?.let { session ->
         AlertDialog(
             onDismissRequest = { remove = null },
             title = { Text(stringResource(R.string.remove_title)) },
@@ -101,7 +110,7 @@ fun HistoryScreen(onBack: () -> Unit) {
                                 Text(title(session), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                                 Caption(about(session))
                             }
-                            IconButton({ remove = session }) {
+                            IconButton({ remove = session.uid }) {
                                 Icon(
                                     painterResource(R.drawable.ic_delete), stringResource(R.string.remove),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -122,4 +131,4 @@ private fun title(session: Session) =
 
 @Composable
 private fun about(session: Session) =
-    stringResource(R.string.session, session.start?.format(clock(language)).orEmpty(), session.done, session.of)
+    stringResource(R.string.session, session.start?.format(clock()).orEmpty(), session.done, session.of)

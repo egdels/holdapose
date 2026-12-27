@@ -45,7 +45,8 @@ private val UID = Regex("[0-9a-f]{12}")
 
 /**
  * A training somebody has put together. [codes] are the names of its exercises in their order; those that only
- * a newer HoldAPose knows are left out here, but not forgotten. [revision] grows with every change.
+ * a newer HoldAPose knows are left out here, but not forgotten: [edited] keeps them. [revision] grows with
+ * every change; of two changes made apart the one with the higher number stays, whichever came later.
  */
 data class OwnPlan(override val id: String, val revision: Int, val codes: List<String>, val name: String) : Training {
     val removed get() = codes.isEmpty()
@@ -55,6 +56,14 @@ data class OwnPlan(override val id: String, val revision: Int, val codes: List<S
     override val caution get() = Plan.STRONG.caution.takeIf { exercises.any(Plan.demanding::contains) }
 
     fun removed() = OwnPlan(id, 0, emptyList(), "")
+
+    /** The next state, with [exercises] in place of those known here. What only a newer HoldAPose knows keeps its place. */
+    fun edited(exercises: List<Exercise>, name: String): OwnPlan {
+        val all = exercises.map { it.name }.toMutableList()
+        val known = Exercise.entries.map { it.name }.toSet()
+        codes.forEachIndexed { i, code -> if (code !in known) all.add(minOf(i, all.size), code) }
+        return OwnPlan(id, revision + 1, all, name)
+    }
 
     /** The line in the file. */
     override fun toString() = if (removed) "$OWN$id removed" else "$OWN$id $revision ${codes.joinToString(",")} $name"
@@ -71,8 +80,9 @@ data class OwnPlan(override val id: String, val revision: Int, val codes: List<S
             return OwnPlan(words[0], words[1].toInt(), words[2].split(','), words[3])
         }
 
-        /** What somebody typed, as it fits into a line. */
-        fun tidy(name: String) = name.split(Regex("\\s+")).joinToString(" ").trim().take(60).trim()
+        /** What somebody typed, as it fits into a line. Never half of a sign that takes two places. */
+        fun tidy(name: String) = name.split(Regex("\\s+")).joinToString(" ").trim().take(60)
+            .let { if (it.lastOrNull()?.isHighSurrogate() == true) it.dropLast(1) else it }.trim()
     }
 }
 
@@ -109,12 +119,19 @@ fun export(book: Book): String {
     return text + CHECK + digest(text) + "\n"
 }
 
-/** What [export] wrote. @throws IllegalArgumentException if anything in it has changed on the way */
+/** A file that is whole, but that only a newer HoldAPose can read. */
+class NewerException(message: String) : IllegalArgumentException(message)
+
+/**
+ * What [export] wrote.
+ * @throws NewerException if a newer HoldAPose wrote it
+ * @throws IllegalArgumentException if anything in it has changed on the way
+ */
 fun imported(text: String): Book {
     val end = text.lastIndexOf("\n$CHECK") + 1
     require(end > 0 && text.substring(end) == CHECK + digest(text.take(end)) + "\n") { "damaged" }
     val lines = text.take(end).removeSuffix("\n").split('\n')
-    require(lines[0] == TITLE) { "written by a newer HoldAPose" }
+    if (lines[0] != TITLE) throw NewerException("written by a newer HoldAPose")
     // What a newer HoldAPose may write besides is left to it.
     val (plans, others) = lines.drop(1).partition { it.startsWith(OwnPlan.OWN) }
     return Book(others.filter { UID.matches(it.substringBefore(' ')) }.map(Session::of), plans.map(OwnPlan::of))

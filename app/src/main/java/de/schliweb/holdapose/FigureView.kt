@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.luminance
 import de.schliweb.holdapose.core.Exercise
 import de.schliweb.holdapose.core.Figure
 import de.schliweb.holdapose.core.Ground
@@ -41,8 +42,9 @@ fun MovingFigure(exercise: Exercise, side: Side?, on: Color, modifier: Modifier 
 @Composable
 fun FigureView(figure: Figure, side: Side?, on: Color, modifier: Modifier = Modifier, t: () -> Float = { figure.still }) {
     val near = MaterialTheme.colorScheme.primary
-    // Of one colour also where two of them cross.
-    val far = if (figure.front) near else near.copy(alpha = 0.4f).compositeOver(on)
+    // Of one colour also where two of them cross. Paler than the near ones, but still to be told from the ground
+    // behind it (3:1): the far arm or leg is often the one that moves.
+    val far = if (figure.front) near else near.copy(alpha = if (on.luminance() > 0.5f) 0.72f else 0.5f).compositeOver(on)
     val ground = MaterialTheme.colorScheme.outlineVariant
     Canvas(modifier) {
         val scale = minOf(size.width / Figure.WIDTH, size.height / (figure.height + 4))

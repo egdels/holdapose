@@ -1,13 +1,19 @@
 name: Use a mirror of Maven Central
 description: >-
-  Lets Gradle ask Google's mirror of Maven Central first, which turns away build computers now and
-  then, as they share their addresses with many others. What the mirror does not have still comes from
-  Maven Central.
+  Lets Gradle ask Google's mirror of Maven Central first, as Maven Central turns away build computers
+  now and then: they share their addresses with many others. What the mirror does not have still comes
+  from Maven Central. Gradle only goes on to the next repository for what is missing, not if one fails;
+  so the mirror is only used if it answers now, and never for what only Google's own repository has.
 
 runs:
   using: composite
   steps:
     - shell: bash
       run: |
-        mkdir -p ~/.gradle/init.d
-        cp "$GITHUB_ACTION_PATH/mirror.gradle" ~/.gradle/init.d/
+        if curl --fail --silent --show-error --head --max-time 20 --output /dev/null \
+            https://maven-central.storage-download.googleapis.com/maven2/junit/junit/4.13.2/junit-4.13.2.pom; then
+          mkdir -p ~/.gradle/init.d
+          cp "$GITHUB_ACTION_PATH/mirror.gradle" ~/.gradle/init.d/
+        else
+          echo "::warning::The mirror of Maven Central does not answer. Building without it."
+        fi

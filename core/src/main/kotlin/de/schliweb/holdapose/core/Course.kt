@@ -29,7 +29,7 @@ class Course(steps: List<Step>) {
         listOf(Part(false, step, i + 1, start, REST), Part(true, step, i + 1, start + REST, WORK))
     }
     val count = steps.size
-    val end = parts.last().end
+    val end = parts.lastOrNull()?.end ?: 0
 
     val cues: List<Pair<Long, Cue>> = parts.flatMap { part ->
         (COUNTED downTo 1).map { part.end - it * 1000L to Cue.COUNT } +
@@ -40,12 +40,17 @@ class Course(steps: List<Step>) {
     fun at(time: Long): Part? = parts.firstOrNull { time < it.end }
 }
 
-/** A training under way. Knows no clock: every call says what time it is, in milliseconds. */
-class Run(val course: Course, now: Long) {
+/**
+ * A training under way. Knows no clock: every call says what time it is, in milliseconds. With [now] null it
+ * is one taken up again, paused after [before] milliseconds, with [skipped] as [skippedSoFar] gave it.
+ */
+class Run(val course: Course, now: Long?, private var before: Long = 0, skipped: Set<Int> = emptySet()) {
     private var began: Long? = now
-    private var before = 0L
-    private var heard = 0L
-    private val skipped = mutableSetOf<Int>()
+    private var heard = before
+    private val skipped = skipped.toMutableSet()
+
+    /** The numbers of the exercises that were skipped. */
+    val skippedSoFar: Set<Int> get() = skipped
 
     val paused get() = began == null
 

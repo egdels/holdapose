@@ -67,7 +67,7 @@ class FigureTest {
     /** A circle has no jump at its end. */
     @Test
     fun circlesClose() {
-        for (e in listOf(Exercise.MARCH, Exercise.ARM_CIRCLES)) {
+        for (e in listOf(Exercise.MARCH, Exercise.ARM_CIRCLES, Exercise.BIRD_DOG)) {
             e.figure.at(0f).points().zip(e.figure.at(1f).points()) { a, b -> assertTrue((a - b).length < 0.01f, "$e") }
         }
     }

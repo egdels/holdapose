@@ -136,7 +136,14 @@ enum class Exercise(val title: Words, val how: Words, val twoSided: Boolean, val
             "On hands and knees, slowly stretch out the arm of this side or the opposite leg, at most level. Back straight, look at the floor.",
         ),
         true,
-        Figure(fours(), fours(Limb(9.5f, 30f, -1, swings = true), Limb(111f, 30f, -1, toes = -20f), head = 156f), 54f, shows = Side.LEFT),
+        // One of them at a time, as the text says: the arm, back, the leg, back.
+        Figure(
+            listOf(
+                fours(), fours(Limb(9.5f, 30f, -1, swings = true), head = 156f),
+                fours(Limb(39f, 4f, -1, swings = true)), fours(farLeg = Limb(111f, 30f, -1, toes = -20f), head = 156f),
+            ),
+            54f, shows = Side.LEFT, circles = true, period = 9000,
+        ),
     ),
     PELVIC_TILT(
         Words("Beckenkippen", "Pelvic tilt"),
@@ -274,8 +281,8 @@ enum class Exercise(val title: Words, val how: Words, val twoSided: Boolean, val
     LONG_SIDE_PLANK(
         Words("Seitliche Planke", "Side plank"),
         Words(
-            "Auf dieser Seite liegen, Beine lang, Ellbogen genau unter der Schulter. Becken heben, bis der Körper gerade ist, weiteratmen. Zu schwer: Knie beugen und ablegen.",
-            "Lie on this side, legs long, elbow right under the shoulder. Raise the pelvis until the body is straight, keep breathing. Too hard: bend the knees and put them down.",
+            "Auf dieser Seite liegen, Beine lang, Ellbogen genau unter der Schulter. Becken heben, bis der Körper gerade ist, weiteratmen. Zwischendurch absetzen ist gut. Zu schwer: Knie beugen und ablegen.",
+            "Lie on this side, legs long, elbow right under the shoulder. Raise the pelvis until the body is straight, keep breathing. Putting it down in between is fine. Too hard: bend the knees and put them down.",
         ),
         true,
         run {
@@ -383,7 +390,7 @@ enum class Plan(
     override val caution: Words? = null,
 ) : Training {
     WARM_UP(
-        Words("Aufwärmen und Lockern", "Warm up and loosen"), Words("Vor jedem Training, im Stehen", "Before every training, standing"),
+        Words("Aufwärmen und Lockern", "Warm up and loosen"), Words("Vor jedem Training, im Stehen; endet an einer Wand", "Before every training, standing; ends at a wall"),
         listOf(
             Exercise.MARCH, Exercise.SHOULDER_ROLL, Exercise.ARM_CIRCLES, Exercise.NECK, Exercise.CHEST, Exercise.WALL_PRESS,
         ),

@@ -6,6 +6,7 @@ package de.schliweb.holdapose
 import android.app.LocaleManager
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Build
 import android.os.LocaleList
 import androidx.compose.runtime.Composable
@@ -13,6 +14,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import de.schliweb.holdapose.core.Language
+import java.util.IllformedLocaleException
+import java.util.Locale
 
 /** Which language the app speaks. From Android 13 on the system keeps the choice, before that the app does. */
 object Tongue {
@@ -47,6 +50,21 @@ object Tongue {
         val configuration = Configuration(context.resources.configuration)
         configuration.setLocales(LocaleList(chosen.locale))
         return context.createConfigurationContext(configuration)
+    }
+
+    /** [language] as it is written where the phone is at home: dates and times follow the country, not only the language. */
+    fun locale(context: Context, language: Language): Locale {
+        val phone = if (bySystem) {
+            context.getSystemService(LocaleManager::class.java).systemLocales.takeUnless { it.isEmpty }?.get(0) ?: Locale.getDefault()
+        } else {
+            Resources.getSystem().configuration.locales[0]
+        }
+        if (phone.language == language.code) return phone
+        return try {
+            Locale.Builder().setLanguage(language.code).setRegion(phone.country).build()
+        } catch (_: IllformedLocaleException) {
+            language.locale
+        }
     }
 
     /** The language of the texts, so that everything is in the same one. */

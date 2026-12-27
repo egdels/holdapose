@@ -5,6 +5,13 @@ beforeSettings { settings ->
         repositories.maven {
             name = 'MavenCentralMirror'
             url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+            // What only google() has is not asked for here.
+            content {
+                excludeGroupByRegex 'androidx\\..*'
+                excludeGroupByRegex 'com\\.android(\\..*)?'
+                excludeGroupByRegex 'com\\.google\\.android\\..*'
+                excludeGroupByRegex 'com\\.google\\.testing\\.platform'
+            }
         }
     }
 }

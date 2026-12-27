@@ -10,10 +10,12 @@ import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import android.util.Log
 import de.schliweb.holdapose.core.Book
+import de.schliweb.holdapose.core.NewerException
 import de.schliweb.holdapose.core.PATIENCE
 import de.schliweb.holdapose.core.export
 import de.schliweb.holdapose.core.imported
 import de.schliweb.holdapose.core.merged
+import java.io.ByteArrayOutputStream
 import java.io.FileNotFoundException
 import java.io.IOException
 import java.time.LocalTime
@@ -27,9 +29,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
-/** [read] is null until the folder was read, or if that failed; [broken] is a file that stays unreadable. */
+/**
+ * [read] is null until the folder was read, or if that failed; [broken] is a file that stays unreadable;
+ * [newer]: another device writes what only a newer HoldAPose reads.
+ */
 data class SyncState(
     val folder: String?, val read: LocalTime? = null, val others: Int = 0, val failed: Boolean = false, val broken: String? = null,
+    val newer: Boolean = false,
 )
 
 private class SharedFile(val uri: Uri, val name: String, val changed: Long)
@@ -45,6 +51,10 @@ fun randomId() = UUID.randomUUID().toString().replace("-", "").take(12)
 object FolderSync {
     private const val FOLDER = "folder"
     private const val DEVICE = "device"
+    /** Since when a file is unreadable, by its name. */
+    private const val UNREAD = "unread "
+    /** Far more than anybody trains; a larger file is none of ours. */
+    private const val LIMIT = 4 * 1024 * 1024
     private const val ACCESS = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
     private val FILE = Regex("holdapose-([0-9a-f]{12})\\.txt")
 
@@ -60,6 +70,16 @@ object FolderSync {
     /** Null: no more. The files in the folder stay. */
     fun choose(context: Context, folder: Uri?) {
         val resolver = context.contentResolver
+        if (folder != null) {
+            try {
+                resolver.takePersistableUriPermission(folder, ACCESS)
+            } catch (e: SecurityException) {
+                // Not every app that offers folders lets them be kept. The one before stays.
+                Log.w("HoldAPose", "folder cannot be kept: $folder", e)
+                current.value = current.value.copy(failed = true)
+                return
+            }
+        }
         folder(context)?.takeIf { it != folder }?.let {
             try {
                 resolver.releasePersistableUriPermission(it, ACCESS)
@@ -67,7 +87,6 @@ object FolderSync {
                 // Already taken away.
             }
         }
-        if (folder != null) resolver.takePersistableUriPermission(folder, ACCESS)
         preferences(context).edit().putString(FOLDER, folder?.toString()).apply()
         current.value = SyncState(folder?.let(::name))
         start(context)
@@ -79,6 +98,8 @@ object FolderSync {
     /** Reads and writes, outliving the screen. */
     fun start(context: Context) {
         val app = context.applicationContext
+        // Which folder it is, is known before it was read.
+        folder(app)?.let { current.compareAndSet(SyncState(null), SyncState(name(it))) }
         scope.launch(Dispatchers.IO) { mutex.withLock { run(app) } }
     }
 
@@ -87,13 +108,30 @@ object FolderSync {
         val state = try {
             val files = list(context, folder)
             val own = device(context)
-            val read = files.filterKeys { it != own }.values.associateWith { read(context, it.uri) }
-            val theirs = read.values.filterNotNull()
-            val late = System.currentTimeMillis() - PATIENCE.toMillis()
-            val broken = read.keys.filter { read[it] == null && it.changed < late }.minOfOrNull { it.name }
-            context.history.merge(theirs.fold(Book(), ::merged))
+            val unread = mutableListOf<SharedFile>()
+            var newer = false
+            var others = 0
+            // The own file, too: it brings back what this device has lost.
+            val books = files.mapNotNull { (device, file) ->
+                try {
+                    read(context, file.uri).also { if (device != own) others++ }
+                } catch (e: NewerException) {
+                    Log.w("HoldAPose", "not yet understood: ${file.name}", e)
+                    if (device != own) newer = true
+                    null
+                } catch (e: IOException) {
+                    Log.w("HoldAPose", "not readable: ${file.name}", e)
+                    if (device != own) unread += file
+                    null
+                } catch (e: IllegalArgumentException) {
+                    Log.w("HoldAPose", "not understood: ${file.name}", e)
+                    if (device != own) unread += file
+                    null
+                }
+            }
+            context.history.merge(books.fold(Book(), ::merged))
             write(context, folder, files[own]?.uri, "holdapose-$own.txt")
-            SyncState(name(folder), LocalTime.now(), theirs.size, broken = broken)
+            SyncState(name(folder), LocalTime.now(), others, broken = lasting(context, unread), newer = newer)
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             Log.w("HoldAPose", "folder not reachable", e)
@@ -101,6 +139,25 @@ object FolderSync {
         }
         // Another one may have been chosen meanwhile.
         if (folder == folder(context)) current.value = state
+    }
+
+    /**
+     * The first of [unread] that has been so for longer than [PATIENCE]: until then it may just be on its way.
+     * The time a file says it was changed is not enough: some folders do not tell it, others keep an old one.
+     */
+    private fun lasting(context: Context, unread: List<SharedFile>): String? {
+        val preferences = preferences(context)
+        val now = System.currentTimeMillis()
+        val names = unread.map { UNREAD + it.name }.toSet()
+        val edit = preferences.edit()
+        preferences.all.keys.filter { it.startsWith(UNREAD) && it !in names }.forEach(edit::remove)
+        val lasting = unread.filter { file ->
+            val key = UNREAD + file.name
+            if (!preferences.contains(key)) edit.putLong(key, now)
+            maxOf(preferences.getLong(key, now), file.changed) < now - PATIENCE.toMillis()
+        }
+        edit.apply()
+        return lasting.minOfOrNull { it.name }
     }
 
     private fun device(context: Context): String {
@@ -128,24 +185,32 @@ object FolderSync {
         }
     }
 
-    /** Null if it cannot be read, perhaps because it is just being written: the next time sees it. */
-    private fun read(context: Context, uri: Uri): Book? = try {
-        text(context, uri)?.let(::imported)
-    } catch (e: IOException) {
-        Log.w("HoldAPose", "not readable: $uri", e)
-        null
-    } catch (e: IllegalArgumentException) {
-        Log.w("HoldAPose", "not understood: $uri", e)
-        null
-    }
+    /** Fails if it cannot be read, perhaps because it is just being written: the next time sees it. */
+    private fun read(context: Context, uri: Uri): Book = imported(text(context, uri))
 
-    private fun text(context: Context, uri: Uri): String? =
-        context.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
+    /** Whatever lies in the folder under such a name: never more than [LIMIT] of it is taken in. */
+    private fun text(context: Context, uri: Uri): String =
+        (context.contentResolver.openInputStream(uri) ?: throw IOException("cannot open $uri")).use {
+            val all = ByteArrayOutputStream()
+            val some = ByteArray(8192)
+            while (true) {
+                val count = it.read(some)
+                if (count < 0) break
+                all.write(some, 0, count)
+                if (all.size() > LIMIT) throw IOException("too large: $uri")
+            }
+            all.toString(Charsets.UTF_8.name())
+        }
 
     private fun write(context: Context, folder: Uri, existing: Uri?, name: String) {
         val text = export(context.history.book.value)
         // Unchanged files are left alone, so that the other app has nothing to do.
-        if (existing != null && text(context, existing) == text) return
+        val same = existing != null && try {
+            text(context, existing) == text
+        } catch (e: IOException) {
+            false
+        }
+        if (same) return
         val resolver = context.contentResolver
         val file = existing ?: DocumentsContract.createDocument(
             resolver,

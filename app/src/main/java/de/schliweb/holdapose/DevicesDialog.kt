@@ -3,6 +3,7 @@
 
 package de.schliweb.holdapose
 
+import android.content.ActivityNotFoundException
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -14,6 +15,9 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -28,6 +32,7 @@ fun DevicesDialog(onDismiss: () -> Unit) {
     val choose = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { folder: Uri? ->
         if (folder != null) FolderSync.choose(context, folder)
     }
+    var noChooser by rememberSaveable { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.sync_title)) },
@@ -35,10 +40,16 @@ fun DevicesDialog(onDismiss: () -> Unit) {
             Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.sync_explained))
                 state.folder?.let { Text(stringResource(R.string.sync_folder, it)) }
-                state.read?.let { Caption(stringResource(R.string.sync_state, it.format(clock(language)), state.others)) }
-                state.broken?.let { Notice(stringResource(R.string.sync_broken, it)) }
-                if (state.failed) Notice(stringResource(R.string.sync_failed))
-                PlainButton(stringResource(R.string.sync_choose)) { choose.launch(null) }
+                state.read?.let { Caption(stringResource(R.string.sync_state, it.format(clock()), state.others)) }
+                SyncNotices(state)
+                if (noChooser) Notice(stringResource(R.string.sync_no_chooser))
+                PlainButton(stringResource(R.string.sync_choose)) {
+                    try {
+                        choose.launch(null)
+                    } catch (_: ActivityNotFoundException) {
+                        noChooser = true
+                    }
+                }
                 if (state.folder != null) {
                     PlainButton(stringResource(R.string.sync_stop)) { FolderSync.choose(context, null) }
                 }
@@ -46,4 +57,12 @@ fun DevicesDialog(onDismiss: () -> Unit) {
         },
         confirmButton = { MainButton(stringResource(R.string.close), onClick = onDismiss) },
     )
+}
+
+/** What is wrong with the folder, if anything; [change] is what can be done about it. */
+@Composable
+fun SyncNotices(state: SyncState, change: (@Composable () -> Unit)? = null) = Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    if (state.failed) Notice(stringResource(R.string.sync_failed), change)
+    state.broken?.let { Notice(stringResource(R.string.sync_broken, it), change) }
+    if (state.newer) Notice(stringResource(R.string.sync_newer), change)
 }

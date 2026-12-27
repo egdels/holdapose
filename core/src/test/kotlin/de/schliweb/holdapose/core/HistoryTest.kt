@@ -49,11 +49,62 @@ class HistoryTest {
     }
 
     @Test
-    fun theLastChangeOfAnOwnPlanWins() {
+    fun theHigherRevisionOfAnOwnPlanWins() {
         val changed = own(1).copy(revision = 2, codes = listOf("PLANK", "CHILD", "PLANK"), name = "A")
         fun both(a: OwnPlan, b: OwnPlan) = listOf(a to b, b to a).map { (x, y) -> merged(Book(plans = listOf(x)), Book(plans = listOf(y))).plans.single() }
         assertEquals(listOf(changed, changed), both(own(1), changed))
         assertEquals(listOf(own(1).removed(), own(1).removed()), both(own(1).removed(), changed))
+        // Two changes made apart: one of them stays, the same one on every device.
+        val other = own(1).copy(revision = 2, name = "B")
+        assertEquals(1, both(other, changed).toSet().size)
+    }
+
+    @Test
+    fun editingKeepsWhatOnlyANewerOneKnows() {
+        val plan = OwnPlan(uid(1), 3, listOf("PLANK", "NOT_YET_KNOWN", "CHILD", "NEWER_STILL"), "Meins")
+        // Nothing changed: nothing but the revision differs.
+        assertEquals(plan.copy(revision = 4), plan.edited(plan.exercises, plan.name))
+        assertEquals(
+            OwnPlan(uid(1), 4, listOf("CHILD", "NOT_YET_KNOWN", "PLANK", "NEWER_STILL", "BRIDGE"), "Neu"),
+            plan.edited(listOf(Exercise.CHILD, Exercise.PLANK, Exercise.BRIDGE), "Neu"),
+        )
+        assertEquals(listOf("CHILD", "NOT_YET_KNOWN", "NEWER_STILL"), plan.edited(listOf(Exercise.CHILD), "Neu").codes)
+        assertEquals(listOf(Exercise.CHILD), imported(export(Book(plans = listOf(plan.edited(listOf(Exercise.CHILD), "Neu"))))).plans.single().exercises)
+    }
+
+    @Test
+    fun namesAreCutBetweenSigns() {
+        val long = "x".repeat(59) + "\uD83D\uDE00"
+        assertEquals("x".repeat(59), OwnPlan.tidy(long))
+        assertEquals("x".repeat(58) + "\uD83D\uDE00", OwnPlan.tidy(long.drop(1)))
+        val book = Book(plans = listOf(OwnPlan(uid(1), 1, listOf("CHILD"), OwnPlan.tidy(long))))
+        assertEquals(book, imported(export(book)))
+    }
+
+    @Test
+    fun aFileOfANewerOneIsNotDamaged() {
+        val newer = "HoldAPose 2\nsomething new\n"
+        val sum = java.security.MessageDigest.getInstance("SHA-256").digest(newer.toByteArray()).joinToString("") { "%02x".format(it) }
+        val whole = newer + "check " + sum + "\n"
+        assertTrue(runCatching { imported(whole) }.exceptionOrNull() is NewerException)
+        assertFalse(runCatching { imported(whole.replace("new", "old")) }.exceptionOrNull() is NewerException)
+    }
+
+    @Test
+    fun aPausedTrainingIsTakenUpAgain() {
+        val course = Course(Plan.CORE.steps)
+        val first = Run(course, 0)
+        first.skip(REST)
+        first.pause(3 * (REST + WORK) + 500)
+        val again = Run(course, null, first.time(0), first.skippedSoFar)
+        assertTrue(again.paused)
+        assertEquals(first.time(0), again.time(99_999))
+        // Nothing that was heard before sounds again.
+        assertNull(again.due(99_999))
+        again.resume(100_000)
+        assertEquals(first.done(0), again.done(100_000))
+        assertEquals(first.done(0) + 1, again.done(100_000 + REST + WORK))
+        assertEquals(0, Course(emptyList()).end)
     }
 
     @Test

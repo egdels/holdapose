@@ -2,7 +2,7 @@
 
 Back and shoulder exercises with a clock: 30 seconds each, 10 seconds to change position. A figure shows
 the movement, and every beginning and end is counted in, to be seen and to be heard. Android 10 and newer,
-in German and English. No permissions and no network. What you have trained is kept on the device, and on several
+in German and English. It asks for no permissions and has no access to the network. What you have trained is kept on the device, and on several
 devices through a folder that another app synchronises.
 
 It does not replace medical or physiotherapeutic advice.
@@ -30,7 +30,7 @@ installation compare the certificate with `app/certificate.sha256`:
 Needs JDK 25 and the Android SDK.
 
     ./gradlew :core:test               also draws all the figures: core/build/figures.png
-    ./gradlew :app:lintRelease :app:assembleDebug
+    ./gradlew :app:lintRelease :app:assembleDebug :app:assembleRelease
 
 ## Parts
 

@@ -1,7 +1,8 @@
 # Where the exercises come from
 
 On 25 December 2026 every exercise was compared with public instructions. That was done by the developer
-with the help of an AI, **not by a doctor or physiotherapist**. An exercise without a source is marked.
+with the help of an AI, **not by a doctor or physiotherapist**. An exercise without a source is marked, and
+so is one (†) whose wording rests on no source that was read in full.
 
 Sources:
 
@@ -21,28 +22,30 @@ Sources:
 
 \* only seen as an excerpt in a search, not read in full.
 
+† not confirmed by a source read in full: the wording in the app is the developer's own.
+
 | Exercise | Source | What was taken from it, or differs |
 |---|---|---|
-| Tense the belly | AAOS-S | held for 15 seconds there |
+| Tense the belly | AAOS-S | held for 15 seconds there, for 8 to 10 here, which is less |
 | Heel slide | CSP | back stays still |
 | Bridge | AAOS-S | up to a straight line, neck loose; held for 15 seconds there |
-| Bird dog | AAOS-S, TK | at most level, back flat, neck long; there arm and leg together, here one of them, which is easier |
+| Bird dog | AAOS-S, TK | at most level, back flat, neck long; there arm and leg together, here one of them, which is easier, and so the figure shows it: first the arm, then the leg |
 | Pelvic tilt | CSP | |
 | Dead bug (simplified) | UMM | there called "knee lift": belly tense, one knee up, the other foot stays on the floor, held for 10 seconds; here the foot is raised only a few centimetres, which is less |
 | Side plank on the knees | AAOS-S | elbow under the shoulder, no shrugging; held for 15 seconds there |
-| Knee sway | STH, NHS-L | shoulders stay down |
+| Knee sway † | STH, NHS-L | shoulders stay down |
 | Cat and cow | STH, AAOS-S | "cat camels"; look at the floor |
 | Child's pose | STH, AAOS-S | only as far as is comfortable |
 | Knee to chest | CSP | hands under the thigh, other foot on the floor |
 | Forearm plank on the knees, plank | AAOS-S | held for 30 seconds there, too; knees down if it is too hard, no sagging |
 | Raise the upper body | CC | a few inches, neck neutral; held **only for a few seconds** there, so resting is offered; legs stay down here |
 | Diagonal crunches | KMN, WOR, LSB | KMN: lower back pressed into the floor, shoulder blades up, diagonally towards the other knee; WOR: do not pull on the head; LSB (straight crunch): breathe out on the way up |
-| Side plank, long | KMN, WOR, LSB | elbow under the shoulder, body straight; held for **5 to 10 seconds** in KMN, 10 to 30 in WOR; easier with the knees on the floor |
+| Side plank, long | KMN, WOR, LSB | elbow under the shoulder, body straight; held for **5 to 10 seconds** in KMN, 10 to 30 in WOR, so resting is offered; easier with the knees on the floor |
 | Shoulder rolls | TK | up, back and down, about 30 seconds there, too |
 | Squeeze the shoulder blades | AUK, AAOS-R | 5 seconds, no shrugging |
 | Raise the arms sideways | MSD, AAOS-R | thumbs up, slightly forward, not above the shoulder, free of pain |
-| Wall slide | NHS-L | free of pain |
-| Wall push-up | NHS-L | |
+| Wall slide † | NHS-L | free of pain |
+| Wall push-up † | NHS-L | |
 | Pull the arm across | AAOS-R | hold the upper arm, **not the elbow** |
 | Walk on the spot | TK | to warm up |
 | Circle the arms backwards | TK | first one arm, then both, 30 to 60 seconds there |
@@ -63,5 +66,5 @@ Sources:
 [NHS](https://www.nhs.uk/conditions/back-pain/) and the
 [Royal Osteoporosis Society](https://theros.org.uk/information-and-support/exercise/how-to-exercise-safely-for-bones/),
 breathing and blood pressure the
-[British Heart Foundation](https://www.bhf.org.uk/informationsupport/heart-matters-magazine/activity/exercise-for-blood-pressure) *,
+[British Heart Foundation](https://www.bhf.org.uk/informationsupport/heart-matters-magazine/activity/exercise-for-blood-pressure) * †,
 warming up the AAOS and the TK.

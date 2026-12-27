@@ -1,5 +1,6 @@
 # A tag such as v1.0.0 makes a release of the app; one with
 # a dash, such as v1.0.0-rc1, a pre-release. Started by hand it only builds and signs, to try that out.
+# What is no release says so in the name of the file and of the version: 1.0.0-rc1, or 1.0.0-trial.<commit>.
 #
 # The signing key is only in the job "sign", which runs nothing from the project or its build tools.
 # It belongs to the environment "release", which only main and tags may use, after being asked; see
@@ -28,6 +29,7 @@ jobs:
         run: |
           version=$(sed -n 's/^appVersion=//p' gradle.properties)
           tag=${GITHUB_REF_NAME#v}
+          case "$tag" in *[!0-9A-Za-z.-]*) echo "::error::$GITHUB_REF_NAME has signs that do not belong in a version"; exit 1;; esac
           test "${tag%%-*}" = "$version" || { echo "::error::$GITHUB_REF_NAME is not $version"; exit 1; }
   android:
     needs: version
@@ -44,11 +46,16 @@ jobs:
           check-latest: true
           verify-signature: true
       - uses: ./.github/actions/maven-central-mirror
-      - run: ./gradlew :core:test :app:lintRelease :app:assembleRelease
       - run: |
           version=$(sed -n 's/^appVersion=//p' gradle.properties)
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            suffix=${GITHUB_REF_NAME#v"$version"}
+          else
+            suffix=-trial.${GITHUB_SHA::7}
+          fi
+          ./gradlew :core:test :app:lintRelease :app:assembleRelease -PversionSuffix="$suffix"
           mkdir unsigned
-          cp app/build/outputs/apk/release/app-release-unsigned.apk "unsigned/HoldAPose-$version.apk"
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "unsigned/HoldAPose-$version$suffix.apk"
           # Which certificate it has to be.
           cp app/certificate.sha256 unsigned/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -56,6 +63,7 @@ jobs:
           name: unsigned
           path: unsigned
           if-no-files-found: error
+          retention-days: 1
   sign:
     needs: android
     runs-on: ubuntu-latest
@@ -102,6 +110,7 @@ jobs:
           name: package-android
           path: apk
           if-no-files-found: error
+          retention-days: 3 # a release has its files of its own; what a trial run signed is not to stay
   publish:
     if: github.ref_type == 'tag'
     needs: sign
