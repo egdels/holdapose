@@ -7,7 +7,7 @@ devices through a folder that another app synchronises.
 
 It does not replace medical or physiotherapeutic advice.
 
-**Please note:** This is an early version, and there are no downloads yet. It was written with the help of an
+**Please note:** This is an early version. It was written with the help of an
 AI (Claude), and nobody but the author and the AI has reviewed the code. The exercises were compared with public
 instructions, but **no doctor or physiotherapist has looked at them yet**. It has been installed on one phone and
 tried on Android 10 and 17 in the emulator.
